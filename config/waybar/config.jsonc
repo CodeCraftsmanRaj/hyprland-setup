@@ -9,7 +9,7 @@
 
     "modules-left": [
         "hyprland/workspaces",
-        "hyprland/window"
+        "wlr/taskbar"
     ],
     "modules-center": [
         "clock"
@@ -29,25 +29,30 @@
         "disable-scroll": true,
         "disable-with-scroll": true,
         "all-outputs": true,
+        "on-click": "activate",
+        "show-special": true,
         "format": "{name}",
         "persistent-workspaces": {
             "*": [1, 2, 3, 4, 5]
         },
         "format-icons": {
             "active": "●",
-            "default": "○"
+            "default": "○",
+            "special": "✦"
         }
     },
 
-    "hyprland/window": {
-        "format": "{title}",
-        "max-length": 55,
-        "separate-outputs": true,
-        "rewrite": {
-            "(.*) — Mozilla Firefox": "󰈹  $1",
-            "(.*) - fish": ">$1",
-            "(.*) - Konsole": "󰆍 $1"
-        }
+    "wlr/taskbar": {
+        "format": "{icon} {title:.18}",
+        "icon-size": 16,
+        "all-outputs": false,
+        "tooltip-format": "{title}",
+        "on-click": "minimize-raise",
+        "on-click-right": "minimize",
+        "on-click-middle": "close",
+        "ignore-list": [
+            "wofi"
+        ]
     },
 
     "clock": {
@@ -91,7 +96,6 @@
         "format-charging": "󰂄 {capacity}%",
         "format-plugged": "󰚥 {capacity}%",
         "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
-        "bat": "BAT1",
         "interval": 5,
         "tooltip-format": "{timeTo} → {power} W"
     },
@@ -125,6 +129,6 @@
     "custom/power": {
         "format": "⏻",
         "tooltip": false,
-        "on-click": "wofi --show drun --prompt 'Power:' | xargs -r -I{} sh -c 'case {} in *lock*) hyprlock;; *suspend*) systemctl suspend;; *reboot*) systemctl reboot;; *shutdown*) systemctl poweroff;; esac'"
+        "on-click": "printf 'Lock\\nSuspend\\nReboot\\nShutdown\\n' | wofi --dmenu --prompt 'Power' --width 260 --height 210 | xargs -r -I{} sh -c 'case {} in Lock) hyprlock;; Suspend) systemctl suspend;; Reboot) systemctl reboot;; Shutdown) systemctl poweroff;; esac'"
     }
 }

@@ -51,11 +51,37 @@ window#waybar {
     color: #00e5ff;
 }
 
-/* ── window title ──────────────────────────────────────────────── */
-#window {
+/* ── taskbar (click to focus / minimize-raise) ─────────────────── */
+#taskbar {
+    background: rgba(21, 21, 39, 0.9);
+    border-radius: 10px;
+    margin: 4px 4px;
+    padding: 0 4px;
+}
+
+#taskbar button {
+    background: transparent;
     color: #9d9dc4;
+    padding: 0 8px;
+    margin: 2px 2px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+#taskbar button.active {
+    background: rgba(255, 45, 149, 0.25);
+    color: #ffffff;
+    border-bottom: 2px solid #ff2d95;
+}
+
+#taskbar button.minimized {
+    color: #565678;
     font-style: italic;
-    padding: 0 10px;
+}
+
+#taskbar button:hover {
+    background: rgba(0, 229, 255, 0.15);
+    color: #00e5ff;
 }
 
 /* ── clock (center, glowing) ───────────────────────────────────── */

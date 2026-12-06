@@ -231,6 +231,11 @@ hl.bind(mainMod .. " + T",            hl.dsp.group.toggle())
 -- clipboard history
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | wofi -d | wl-copy"))
 
+-- scratchpad / minimize
+hl.bind(mainMod .. " + S",       hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + ALT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+hl.bind(mainMod .. " + minus",   hl.dsp.window.move({ workspace = "special:magic" }))
+
 -- lock screen
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 

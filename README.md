@@ -76,6 +76,7 @@ switch-session auto         # back to "remember last used"
 | `SUPER + ←↑↓→` | Move focus |
 | `SUPER + F` | Fullscreen |
 | `SUPER + V` | Toggle floating |
+| `SUPER + S` / `SUPER + ALT + S` | Toggle scratchpad / minimize window to scratchpad |
 | `SUPER + J` | Toggle split (dwindle) |
 | `SUPER + SHIFT + V` | Clipboard history (cliphist) |
 | `SUPER + L` | Lock screen (hyprlock) |
