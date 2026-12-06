@@ -36,7 +36,7 @@ PACKAGES=(
 )
 
 CONFIG_DIRS=(hypr waybar wofi mako kitty)
-SCRIPTS=(memory-cleanup vm-teardown switch-session shot doctor)
+SCRIPTS=(memory-cleanup vm-teardown switch-session shot)
 
 c_ok()   { printf '\033[1;32m%s\033[0m\n' "$*"; }
 c_info() { printf '\033[1;36m%s\033[0m\n' "$*"; }
@@ -92,6 +92,9 @@ main() {
         ln -sfn "$REPO_DIR/scripts/$s.sh" "$HOME/.local/bin/$s"
         c_ok "    linked ~/.local/bin/$s"
     done
+    chmod +x "$REPO_DIR/scripts/doctor.sh"
+    ln -sfn "$REPO_DIR/scripts/doctor.sh" "$HOME/.local/bin/hypr-doctor"
+    c_ok "    linked ~/.local/bin/hypr-doctor"
 
     # ── 5. validate the compositor config (Hyprland 0.57+ = Lua) ────────────
     c_info "==> Validating config…"

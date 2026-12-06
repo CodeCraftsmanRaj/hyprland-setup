@@ -172,7 +172,7 @@ Log out → gear icon on the SDDM screen → pick Hyprland or Plasma. Or `switch
 Run `memory-cleanup --deep`. If the memory hogs are libvirt VMs, run `vm-teardown --all` to delete them and reclaim both RAM and disk.
 
 **NVIDIA-specific notes**
-`hyprland.conf` sets `AQ_DRM_NO_MODIFIERS`, `GBM_BACKEND=nvidia-drm`, and `cursor { no_hardware_cursors = true }`. Kernel modeset must be `Y` (it is by default on EndeavourOS with the nvidia driver).
+`hyprland.lua` sets `AQ_DRM_NO_MODIFIERS`, `GBM_BACKEND=nvidia-drm`, `cursor.no_hardware_cursors = true`, and `opengl.nvidia_anti_flicker = true`. Kernel modeset must be `Y` (it is by default on EndeavourOS with the nvidia driver).
 
 ---
 
