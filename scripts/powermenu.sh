@@ -20,7 +20,9 @@ do_logout() {
         sleep 0.4
     fi
 
-    pkill -TERM -x waybar hyprpaper mako hypridle nm-applet 2>/dev/null || true
+    for p in waybar hyprpaper mako hypridle nm-applet; do
+        pkill -TERM -x "$p" 2>/dev/null || true
+    done
     sleep 0.2
     hyprctl dispatch exit
 }
