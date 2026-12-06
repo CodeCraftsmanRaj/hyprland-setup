@@ -103,12 +103,21 @@ window#waybar {
     padding: 0 2px;
 }
 
-#cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray, #custom-power {
+#cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray, #idle_inhibitor, #custom-power {
     background: rgba(21, 21, 39, 0.9);
     color: #cfcfe8;
     padding: 0 10px;
     margin: 4px 2px;
     border-radius: 10px;
+}
+
+#idle_inhibitor {
+    color: #7c7ca6;
+}
+
+#idle_inhibitor.activated {
+    color: #00e5ff;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
 }
 
 #custom-power {

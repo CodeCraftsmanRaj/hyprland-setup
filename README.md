@@ -74,8 +74,10 @@ switch-session auto         # back to "remember last used"
 | `SUPER + 1…9` | Switch workspace |
 | `SUPER + SHIFT + 1…9` | Move window to workspace |
 | `SUPER + ←↑↓→` | Move focus |
+| `SUPER + Tab` / `SUPER + U` | Switch to previous window / urgent window |
+| `SUPER + CTRL + ←↑↓→` | Resize active window |
 | `SUPER + F` | Fullscreen |
-| `SUPER + V` | Toggle floating |
+| `SUPER + V` / `SUPER + ALT + P` | Toggle floating / pin floating window across workspaces |
 | `SUPER + S` / `SUPER + ALT + S` | Toggle scratchpad / minimize window to scratchpad |
 | `SUPER + J` | Toggle split (dwindle) |
 | `SUPER + SHIFT + V` | Clipboard history (cliphist) |
