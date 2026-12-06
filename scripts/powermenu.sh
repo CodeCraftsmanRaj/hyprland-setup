@@ -2,16 +2,27 @@
 #
 # powermenu — Wofi power menu (Lock / Logout / Suspend / Reboot / Shutdown)
 #   powermenu          open Wofi menu
-#   powermenu logout   cleanly exit Hyprland + terminate user session (NVIDIA/SDDM safe)
+#   powermenu logout   gracefully close apps & daemons, then exit Hyprland cleanly
 #
 set -euo pipefail
 
 do_logout() {
     if command -v hyprshutdown >/dev/null 2>&1; then
-        hyprshutdown --post-cmd "bash -c 'sleep 0.3; loginctl terminate-user \"\$USER\" 2>/dev/null || true; pkill -KILL -u \"\$USER\" 2>/dev/null || true'"
-    else
-        nohup bash -c "hyprctl dispatch exit || true; sleep 0.6; loginctl terminate-user \"$USER\" 2>/dev/null || true; pkill -KILL -u \"$USER\" 2>/dev/null || true" >/dev/null 2>&1 &
+        hyprshutdown
+        return 0
     fi
+
+    # Close client windows gracefully first so start-hyprland exits with 0 (no SDDM crash)
+    local cmds
+    cmds="$(hyprctl -j clients 2>/dev/null | jq -r '.[] | "dispatch closewindow address:\(.address);"' || true)"
+    if [ -n "$cmds" ]; then
+        hyprctl --batch "$cmds" >/dev/null 2>&1 || true
+        sleep 0.4
+    fi
+
+    pkill -TERM -x waybar hyprpaper mako hypridle nm-applet 2>/dev/null || true
+    sleep 0.2
+    hyprctl dispatch exit
 }
 
 if [ "${1:-}" = "logout" ]; then
