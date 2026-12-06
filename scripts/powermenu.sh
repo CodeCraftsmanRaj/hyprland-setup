@@ -7,13 +7,10 @@
 set -euo pipefail
 
 do_logout() {
-    local sid="${XDG_SESSION_ID:-}"
     if command -v hyprshutdown >/dev/null 2>&1; then
-        hyprshutdown --post-cmd "sh -c 'loginctl terminate-session \"$sid\" 2>/dev/null || pkill -KILL -u \"\$USER\"'"
+        hyprshutdown --post-cmd "bash -c 'sleep 0.3; loginctl terminate-user \"\$USER\" 2>/dev/null || true; pkill -KILL -u \"\$USER\" 2>/dev/null || true'"
     else
-        hyprctl dispatch exit || true
-        sleep 0.5
-        [ -n "$sid" ] && loginctl terminate-session "$sid" 2>/dev/null || true
+        nohup bash -c "hyprctl dispatch exit || true; sleep 0.6; loginctl terminate-user \"$USER\" 2>/dev/null || true; pkill -KILL -u \"$USER\" 2>/dev/null || true" >/dev/null 2>&1 &
     fi
 }
 
