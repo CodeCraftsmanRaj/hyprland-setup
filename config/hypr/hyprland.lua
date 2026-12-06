@@ -9,7 +9,7 @@ local home      = os.getenv("HOME")
 local terminal  = "kitty"
 local fileMgr   = "dolphin"
 local menu      = "sh -c 'pkill -x wofi || exec wofi --show drun'"
-local browser   = "google-chrome-stable"
+local browser   = "google-chrome-stable --ozone-platform-hint=auto --enable-features=WaylandLinuxDrmSyncobj"
 local scripts   = home .. "/.local/bin"
 local repo_bin  = home .. "/hyprland-setup/scripts"
 
@@ -101,8 +101,8 @@ hl.config({
 
     decoration = {
         rounding         = 14,
-        active_opacity   = 0.94,
-        inactive_opacity = 0.86,
+        active_opacity   = 1.0,
+        inactive_opacity = 0.94,
 
         shadow = {
             enabled      = true,
@@ -233,6 +233,13 @@ hl.window_rule({
     match  = { class = "^(xdg-desktop-portal-gtk|org\\.freedesktop\\.impl\\.portal\\.desktop\\.kde)$" },
     float  = true,
     center = true,
+})
+
+hl.window_rule({
+    name    = "opaque-browsers-media",
+    match   = { class = "^(google-chrome|Google-chrome|chromium|firefox|brave-browser|[Ss]potify|code|mpv|vlc)$" },
+    opacity = "1.0 override 1.0 override 1.0 override",
+    blur    = false,
 })
 
 hl.window_rule({
