@@ -240,7 +240,7 @@ hl.window_rule({
     name    = "opaque-browsers-media",
     match   = { class = "^(google-chrome|Google-chrome|chromium|firefox|brave-browser|[Ss]potify|code|mpv|vlc)$" },
     opacity = "1.0 override 1.0 override 1.0 override",
-    blur    = false,
+    no_blur = true,
 })
 
 hl.window_rule({
