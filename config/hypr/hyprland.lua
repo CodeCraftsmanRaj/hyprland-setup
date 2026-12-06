@@ -234,14 +234,6 @@ hl.window_rule({
     size   = { 480, 270 },
 })
 
-hl.window_rule({
-    name   = "float-spotify",
-    match  = { class = "^[Ss]potify$" },
-    float  = true,
-    size   = { 1050, 680 },
-    center = true,
-})
-
 -- blur + dim the bar / launcher layers
 hl.layer_rule({
     name  = "blur-waybar",
