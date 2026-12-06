@@ -16,6 +16,7 @@ Built for hybrid AMD + NVIDIA laptops, with one-command install, session switchi
 | 🧹 **`memory-cleanup`** | Drops kernel caches, vacuums the journal, prunes package caches, TRIMs the SSD — reports RAM before/after |
 | 🗑️ **`vm-teardown`** | Interactive libvirt VM deletion: destroy → undefine → wipe disks, plus orphaned-image scan and storage purge |
 | 🔁 **`switch-session`** | Set the default session (Hyprland / Plasma / last-used) or launch it from a TTY |
+| 🩺 **`hypr-doctor`** | One-command health check: packages, symlinks, config validity, NVIDIA modeset, portals |
 | 📸 **`shot`** | Screenshot to clipboard + `~/Pictures/Screenshots` (region / screen / window) |
 | 📦 **Lean** | ~15 packages, **all from the official repos — no AUR**, no heavy widget frameworks |
 
@@ -122,11 +123,12 @@ shot window    # active window
 
 ```
 hyprland-setup/
-├── install.sh              # one-command installer (backup + symlink)
+├── install.sh              # one-command installer (backup + symlink + config check)
 ├── uninstall.sh            # restore backups (--purge removes packages)
+├── CONTRIBUTING.md         # how to help improve this repo
 ├── packages.txt            # every package, annotated
 ├── config/
-│   ├── hypr/               # hyprland, hyprpaper, hyprlock, hypridle, wallpaper
+│   ├── hypr/               # hyprland.lua + hyprpaper/hyprlock/hypridle + wallpaper
 │   ├── waybar/             # bar config + RGB theme
 │   ├── wofi/               # launcher
 │   ├── mako/               # notifications
@@ -135,10 +137,26 @@ hyprland-setup/
     ├── memory-cleanup.sh   # → memory-cleanup
     ├── vm-teardown.sh      # → vm-teardown
     ├── switch-session.sh   # → switch-session
-    └── shot.sh             # → shot
+    ├── shot.sh             # → shot
+    └── doctor.sh           # → hypr-doctor
 ```
 
 Configs are **symlinked**, so you can `git pull` in this repo and re-run `./install.sh` to update, or edit files directly.
+
+> **Note (Hyprland 0.57+):** the compositor config is **`hyprland.lua`** — Hyprland switched to a Lua-based config language. The old `hyprland.conf` format no longer loads (you'll get an empty desktop with no keybinds if you use it). Always validate changes with `Hyprland --verify-config`.
+
+## 🩺 Troubleshooting
+
+```bash
+hypr-doctor        # checks everything: packages, links, config, NVIDIA, sessions
+```
+
+| Symptom | Fix |
+|---|---|
+| Empty desktop, no keybinds | Config not loaded → `Hyprland --verify-config` shows the parse error |
+| "missing authentication agent / portal" | Log in again — our autostart starts polkit + portals; `hypr-doctor` verifies |
+| Session won't start | Pick **Hyprland** (not *uwsm*) at the SDDM gear icon; check `hypr-doctor` |
+| Want Plasma back | Log out → gear icon → Plasma. Nothing of Plasma was ever removed |
 
 ---
 
@@ -163,6 +181,18 @@ Run `memory-cleanup --deep`. If the memory hogs are libvirt VMs, run `vm-teardow
 ```bash
 ./uninstall.sh            # remove symlinks, restore your old configs
 ./uninstall.sh --purge    # also remove the installed packages
+```
+
+## 🤝 Contributing
+
+**This repo is open for contributions** — see [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow, ground rules (Lua config validation, no AUR, don't break KDE), and a list of good first issues. PRs welcome!
+
+Quick contributor checks:
+
+```bash
+bash -n install.sh uninstall.sh scripts/*.sh   # shell syntax
+Hyprland --verify-config                       # config validity
+hypr-doctor                                    # full health check
 ```
 
 ## 📄 License

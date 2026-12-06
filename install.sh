@@ -36,7 +36,7 @@ PACKAGES=(
 )
 
 CONFIG_DIRS=(hypr waybar wofi mako kitty)
-SCRIPTS=(memory-cleanup vm-teardown switch-session shot)
+SCRIPTS=(memory-cleanup vm-teardown switch-session shot doctor)
 
 c_ok()   { printf '\033[1;32m%s\033[0m\n' "$*"; }
 c_info() { printf '\033[1;36m%s\033[0m\n' "$*"; }
@@ -93,7 +93,20 @@ main() {
         c_ok "    linked ~/.local/bin/$s"
     done
 
-    # ── 5. verify session registration ──────────────────────────────────────
+    # ── 5. validate the compositor config (Hyprland 0.57+ = Lua) ────────────
+    c_info "==> Validating config…"
+    if command -v Hyprland >/dev/null 2>&1; then
+        result="$(Hyprland --verify-config 2>&1 | tail -1)"
+        if [ "$result" = "config ok" ]; then
+            c_ok "    Hyprland --verify-config: config ok"
+        else
+            c_err "    Config error: $result"
+            c_err "    Fix config/hypr/hyprland.lua before booting (or run: hypr-doctor)"
+            exit 1
+        fi
+    fi
+
+    # ── 6. verify session registration ──────────────────────────────────────
     if [ -f /usr/share/wayland-sessions/hyprland.desktop ]; then
         c_ok "==> Hyprland session registered (SDDM will list it)"
     else
@@ -115,12 +128,16 @@ Next steps:
      the same gear icon. Or run:  switch-session list
 
 Keybinds (SUPER = Win key):
-  SUPER+Enter        terminal (kitty)      SUPER+R        app launcher (wofi)
-  SUPER+Q            close window          SUPER+SHIFT+Q  kill compositor-side
-  SUPER+1..9         switch workspace      SUPER+SHIFT+1..9 move window to ws
-  SUPER+F            fullscreen             SUPER+V        clipboard history
-  SUPER+L            lock screen            SUPER+E        file manager (Dolphin)
-  memory-cleanup     free RAM now          vm-teardown   delete VMs / reclaim disk
+  SUPER+Return      terminal (kitty)      SUPER+R        app launcher (wofi)
+  SUPER+Q           close window          SUPER+SHIFT+Q  exit Hyprland
+  SUPER+1..9        switch workspace      SUPER+SHIFT+1..9 move window to ws
+  SUPER+F           fullscreen             SUPER+V        floating toggle
+  SUPER+SHIFT+V     clipboard history      SUPER+L        lock screen
+  SUPER+E           file manager (Dolphin) SUPER+B       browser (Chrome)
+  Print             screenshot (area)      Shift+Print   screenshot (screen)
+  SUPER+SHIFT+M     memory-cleanup         SUPER+SHIFT+X vm-teardown
+
+Troubleshooting:  hypr-doctor   (checks packages, links, config validity)
 EOF
 }
 
