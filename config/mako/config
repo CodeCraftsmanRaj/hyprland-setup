@@ -6,6 +6,7 @@ text-color=#eaeaff
 border-color=#5ce1e6
 border-size=1
 border-radius=12
+progress-color=over #00e5ff40
 padding=10
 margin=10
 width=340

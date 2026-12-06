@@ -86,8 +86,10 @@ switch-session auto         # back to "remember last used"
 | `SUPER + W` | Fuzzy window switcher (all open windows) |
 | `SUPER + G` | Toggle Game Mode (disable blur/animations for max FPS) |
 | `SUPER + ALT + W` | Wallpaper switcher (`~/Pictures/Wallpapers`) |
+| `SUPER + =` / `SUPER + .` | Quick calculator / Emoji picker (copies to clipboard) |
 | `SUPER + SHIFT + B` / `SUPER + SHIFT + N` | Toggle Waybar / Do Not Disturb |
-| `Print` / `SHIFT + Print` | Screenshot area / full screen |
+| `SUPER + SHIFT + R` | Reload Hyprland config |
+| `Print` / `SHIFT + Print` / `ALT + Print` | Screenshot area / full screen / active window |
 | `SUPER + SHIFT + M` | 🧹 **Run memory-cleanup** |
 | `SUPER + SHIFT + X` | 🗑️ **Run vm-teardown** |
 | `XF86*` | Volume / brightness / media keys |

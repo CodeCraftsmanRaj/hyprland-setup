@@ -31,6 +31,7 @@ SUPER + SHIFT + ←/→     Move window to prev/next workspace
 SUPER + S               Toggle scratchpad (minimized windows)
 SUPER + ALT + S / -     Minimize window to scratchpad
 SUPER + SHIFT + V       Clipboard history (Wofi + cliphist)
+SUPER + .               Emoji & symbol picker (copies to clipboard)
 SUPER + SHIFT + N       Toggle Do Not Disturb (Mako)
 SUPER + G               Toggle Game Mode (disable blur/animations for max FPS)
 SUPER + ALT + W         Wallpaper switcher (~/Pictures/Wallpapers)

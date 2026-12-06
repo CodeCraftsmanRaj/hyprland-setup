@@ -13,9 +13,10 @@ local browser   = "google-chrome-stable"
 local scripts   = home .. "/.local/bin"
 local repo_bin  = home .. "/hyprland-setup/scripts"
 
-local function script_cmd(name)
-    return string.format("sh -c 'if [ -x \"%s/%s\" ]; then exec \"%s/%s\"; else exec \"%s/%s.sh\"; fi'",
-        scripts, name, scripts, name, repo_bin, name)
+local function script_cmd(name, args)
+    local suffix = args and (" " .. args) or ""
+    return string.format("sh -c 'if [ -x \"%s/%s\" ]; then exec \"%s/%s\"%s; else exec \"%s/%s.sh\"%s; fi'",
+        scripts, name, scripts, name, suffix, repo_bin, name, suffix)
 end
 
 local mainMod = "SUPER"
@@ -77,8 +78,8 @@ end)
 -- ── Look and feel (RGB gaming) ───────────────────────────────────
 hl.config({
     general = {
-        gaps_in           = 6,
-        gaps_out          = 14,
+        gaps_in           = 4,
+        gaps_out          = 8,
         border_size       = 2,
         col = {
             active_border   = { colors = { "rgba(ff2d95ff)", "rgba(00e5ffff)", "rgba(b537ffff)" }, angle = 45 },
@@ -142,6 +143,7 @@ hl.config({
     misc = {
         disable_hyprland_logo    = true,
         force_default_wallpaper  = 0,
+        vfr                      = true,
         focus_on_activate        = true,
         mouse_move_enables_dpms  = true,
         key_press_enables_dpms   = true,
@@ -195,15 +197,42 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name  = "float-pavucontrol",
-    match = { class = "^pavucontrol$" },
-    float = true,
+    name   = "float-pavucontrol",
+    match  = { class = "^(pavucontrol|org\\.pulseaudio\\.pavucontrol)$" },
+    float  = true,
+    size   = { 780, 500 },
+    center = true,
 })
 
 hl.window_rule({
-    name  = "float-network-editor",
-    match = { class = "^nm-connection-editor$" },
-    float = true,
+    name   = "float-network-editor",
+    match  = { class = "^nm-connection-editor$" },
+    float  = true,
+    size   = { 700, 480 },
+    center = true,
+})
+
+hl.window_rule({
+    name   = "float-blueman",
+    match  = { class = "^blueman-manager$" },
+    float  = true,
+    size   = { 700, 480 },
+    center = true,
+})
+
+hl.window_rule({
+    name   = "float-portals",
+    match  = { class = "^(xdg-desktop-portal-gtk|org\\.freedesktop\\.impl\\.portal\\.desktop\\.kde)$" },
+    float  = true,
+    center = true,
+})
+
+hl.window_rule({
+    name   = "pip-window",
+    match  = { title = "^Picture-in-Picture$" },
+    float  = true,
+    pin    = true,
+    size   = { 480, 270 },
 })
 
 hl.window_rule({
@@ -253,8 +282,9 @@ hl.bind(mainMod .. " + P",            hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J",            hl.dsp.layout("togglesplit"))
 hl.bind(mainMod .. " + T",            hl.dsp.group.toggle())
 
--- clipboard history
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | wofi -d | wl-copy"))
+-- clipboard history & emoji picker
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(script_cmd("clipboard")))
+hl.bind(mainMod .. " + period",    hl.dsp.exec_cmd(script_cmd("emoji")))
 
 -- scratchpad / minimize
 hl.bind(mainMod .. " + S",       hl.dsp.workspace.toggle_special("magic"))
@@ -317,13 +347,13 @@ hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- volume / brightness / media (work on lock screen too)
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),        { locked = true, repeating = true })
-hl.bind("XF86AudioMute",       hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),        { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",    hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),      { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set +5%"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { locked = true, repeating = true })
+-- volume / brightness / media (work on lock screen too, with Mako OSD)
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd(script_cmd("osd", "vol up")),      { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd(script_cmd("osd", "vol down")),    { locked = true, repeating = true })
+hl.bind("XF86AudioMute",         hl.dsp.exec_cmd(script_cmd("osd", "vol mute")),    { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd(script_cmd("osd", "vol mic")),     { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(script_cmd("osd", "bright up")),   { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(script_cmd("osd", "bright down")), { locked = true, repeating = true })
 hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"),       { locked = true })
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"),   { locked = true })

@@ -132,9 +132,10 @@
     },
 
     "network": {
-        "format-wifi": "󰤨  {essid}",
+        "format-wifi": "󰤨  {signalStrength}%",
         "format-ethernet": "󰈀  {ipaddr}",
         "format-disconnected": "󰤮  off",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%) · {ipaddr}/{cidr}",
         "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
         "on-click": "nm-connection-editor"
     },
@@ -192,7 +193,7 @@
     "bluetooth": {
         "format": "󰂯",
         "format-disabled": "󰂲",
-        "format-connected": "󰂱 {device_alias}",
+        "format-connected": "󰂱",
         "tooltip-format": "{controller_alias}\t{status}",
         "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_battery_percentage}%",
