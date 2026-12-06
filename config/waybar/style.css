@@ -95,6 +95,20 @@ window#waybar {
     box-shadow: 0 0 14px rgba(181, 55, 255, 0.5);
 }
 
+#mpris {
+    background: rgba(21, 21, 39, 0.9);
+    color: #4dff9f;
+    padding: 0 12px;
+    margin: 4px 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(77, 255, 159, 0.25);
+}
+
+#mpris.paused {
+    color: #7c7ca6;
+    border-color: transparent;
+}
+
 /* ── shared module style ───────────────────────────────────────── */
 .modules-right > widget {
     background: rgba(21, 21, 39, 0.9);
@@ -103,7 +117,7 @@ window#waybar {
     padding: 0 2px;
 }
 
-#cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray, #idle_inhibitor, #custom-power {
+#cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray, #idle_inhibitor, #custom-dnd, #custom-power {
     background: rgba(21, 21, 39, 0.9);
     color: #cfcfe8;
     padding: 0 10px;
@@ -118,6 +132,11 @@ window#waybar {
 #idle_inhibitor.activated {
     color: #00e5ff;
     box-shadow: 0 0 10px rgba(0, 229, 255, 0.45);
+}
+
+#custom-dnd.dnd {
+    color: #ff2d95;
+    box-shadow: 0 0 10px rgba(255, 45, 149, 0.4);
 }
 
 #custom-power {

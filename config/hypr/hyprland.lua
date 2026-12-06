@@ -210,6 +210,12 @@ hl.layer_rule({
     blur  = true,
 })
 
+hl.layer_rule({
+    name  = "blur-mako",
+    match = { namespace = "^notifications$" },
+    blur  = true,
+})
+
 -- ── Keybinds ─────────────────────────────────────────────────────
 
 -- apps
@@ -237,8 +243,9 @@ hl.bind(mainMod .. " + S",       hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + ALT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 hl.bind(mainMod .. " + minus",   hl.dsp.window.move({ workspace = "special:magic" }))
 
--- lock screen
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+-- lock screen & notifications
+hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("makoctl mode -t do-not-disturb"))
 
 -- screenshots
 hl.bind("Print",              hl.dsp.exec_cmd(scripts .. "/shot area"))
