@@ -74,6 +74,7 @@ hl.on("hyprland.start", function ()
 
     -- desktop shell (small delay on waybar so dbus/tray settle cleanly on reboot)
     hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("sh -c 'sleep 0.6 && [ -s \"$HOME/.config/hypr/current-wallpaper.local\" ] && hyprctl hyprpaper reload \",$(cat \"$HOME/.config/hypr/current-wallpaper.local\")\"'")
     hl.exec_cmd("sh -c 'sleep 0.4 && exec waybar'")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
