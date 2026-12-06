@@ -19,8 +19,10 @@
     ],
     "modules-right": [
         "tray",
+        "custom/updates",
         "idle_inhibitor",
         "custom/dnd",
+        "bluetooth",
         "pulseaudio",
         "network",
         "backlight",
@@ -180,6 +182,24 @@
         "return-type": "json",
         "interval": 2,
         "on-click": "makoctl mode -t do-not-disturb"
+    },
+
+    "custom/updates": {
+        "exec": "n=$( (checkupdates 2>/dev/null || pacman -Qu 2>/dev/null) | wc -l ); [ \"$n\" -gt 0 ] && printf '{\"text\":\"󰏔 %s\",\"tooltip\":\"%s package updates available (click to update)\"}' \"$n\" \"$n\" || echo ''",
+        "return-type": "json",
+        "interval": 3600,
+        "on-click": "kitty -e sudo pacman -Syu"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱 {device_alias}",
+        "tooltip-format": "{controller_alias}\t{status}",
+        "tooltip-format-connected": "{controller_alias}\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_battery_percentage}%",
+        "on-click": "sh -c 'bluetoothctl show | grep -q \"Powered: yes\" && bluetoothctl power off || bluetoothctl power on'",
+        "on-click-right": "blueman-manager"
     },
 
     "custom/power": {

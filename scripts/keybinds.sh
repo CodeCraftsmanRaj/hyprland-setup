@@ -34,6 +34,9 @@ SUPER + SHIFT + V       Clipboard history (Wofi + cliphist)
 SUPER + SHIFT + N       Toggle Do Not Disturb (Mako)
 SUPER + G               Toggle Game Mode (disable blur/animations for max FPS)
 SUPER + ALT + W         Wallpaper switcher (~/Pictures/Wallpapers)
+SUPER + =               Quick calculator (copies result to clipboard)
+SUPER + SHIFT + R       Reload Hyprland config
+ALT + Print             Screenshot (active window)
 SUPER + SHIFT + B       Toggle / reload Waybar
 Print / SUPER+SHIFT+S   Screenshot (region)
 SHIFT + Print           Screenshot (full screen)

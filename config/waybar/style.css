@@ -145,7 +145,7 @@ window#waybar {
     padding: 0 2px;
 }
 
-#cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray, #idle_inhibitor, #custom-dnd, #custom-power {
+#cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray, #idle_inhibitor, #custom-dnd, #custom-updates, #bluetooth, #custom-power {
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.10);
     color: #cfcfe8;
@@ -191,8 +191,14 @@ window#waybar {
 #pulseaudio {
     color: #ffd166;
 }
-#backlight {
+#backlight, #bluetooth {
     color: #7aa2ff;
+}
+#bluetooth.disabled {
+    color: #565678;
+}
+#custom-updates {
+    color: #ffd166;
 }
 
 /* ── battery states ────────────────────────────────────────────── */

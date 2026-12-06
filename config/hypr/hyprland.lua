@@ -261,12 +261,15 @@ hl.bind(mainMod .. " + slash",     hl.dsp.exec_cmd(script_cmd("keybinds")))
 hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd(script_cmd("window-switcher")))
 hl.bind(mainMod .. " + G",         hl.dsp.exec_cmd(script_cmd("gamemode")))
 hl.bind(mainMod .. " + ALT + W",   hl.dsp.exec_cmd(script_cmd("wallpaper")))
+hl.bind(mainMod .. " + equal",     hl.dsp.exec_cmd(script_cmd("calc")))
+hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("sh -c 'hyprctl reload && notify-send -u low Hyprland \"Config reloaded\"'"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("sh -c 'pkill -x waybar || waybar &'"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("makoctl mode -t do-not-disturb"))
 
 -- screenshots
-hl.bind("Print",              hl.dsp.exec_cmd(scripts .. "/shot area"))
-hl.bind("SHIFT + Print",      hl.dsp.exec_cmd(scripts .. "/shot screen"))
+hl.bind("Print",                   hl.dsp.exec_cmd(scripts .. "/shot area"))
+hl.bind("SHIFT + Print",           hl.dsp.exec_cmd(scripts .. "/shot screen"))
+hl.bind("ALT + Print",             hl.dsp.exec_cmd(scripts .. "/shot window"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(scripts .. "/shot area"))
 
 -- tools (in a terminal: they need sudo prompts)
