@@ -9,10 +9,12 @@ choice="$(
         | wofi --dmenu --prompt 'Power' --width 260 --height 250
 )" || exit 0
 
-case "$choice" in
-    Lock)     hyprlock ;;
-    Logout)   hyprctl dispatch exit ;;
-    Suspend)  systemctl suspend ;;
-    Reboot)   systemctl reboot ;;
-    Shutdown) systemctl poweroff ;;
+sleep 0.1
+
+case "${choice,,}" in
+    *lock*)     hyprlock ;;
+    *logout*)   hyprshutdown 2>/dev/null || hyprctl dispatch exit || loginctl terminate-session "${XDG_SESSION_ID:-}" ;;
+    *suspend*)  systemctl suspend ;;
+    *reboot*)   systemctl reboot ;;
+    *shutdown*) systemctl poweroff ;;
 esac

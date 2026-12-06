@@ -62,9 +62,9 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("systemctl --user start xdg-desktop-portal-hyprland.service")
     hl.exec_cmd("systemctl --user start xdg-desktop-portal.service")
 
-    -- desktop shell
+    -- desktop shell (small delay on waybar so dbus/tray settle cleanly on reboot)
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("waybar")
+    hl.exec_cmd("sh -c 'sleep 0.4 && exec waybar'")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("nm-applet --indicator")
@@ -204,6 +204,14 @@ hl.window_rule({
     name  = "float-network-editor",
     match = { class = "^nm-connection-editor$" },
     float = true,
+})
+
+hl.window_rule({
+    name   = "float-spotify",
+    match  = { class = "^[Ss]potify$" },
+    float  = true,
+    size   = { 1050, 680 },
+    center = true,
 })
 
 -- blur + dim the bar / launcher layers
