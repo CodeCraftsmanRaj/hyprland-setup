@@ -1,0 +1,36 @@
+# Packages installed by install.sh (all from the official Arch repositories)
+# One package per line. Lines starting with # are comments.
+
+# --- Compositor + Wayland session ---
+hyprland
+xdg-desktop-portal-hyprland   # screen sharing / file pickers on Wayland
+
+# --- Hypr ecosystem ---
+hyprpaper                      # wallpaper daemon
+hyprlock                       # lock screen
+hypridle                       # idle/DPMS daemon
+
+# --- Bars, launchers, notifications ---
+waybar                         # status bar
+wofi                           # app launcher / clipboard picker
+mako                           # notifications
+cliphist                       # clipboard history (SUPER+V)
+
+# --- Terminal + apps ---
+kitty                          # GPU-accelerated terminal
+
+# --- Screenshots + clipboard ---
+grim                           # Wayland screenshot tool
+slurp                          # region selector
+wl-clipboard                   # wl-copy / wl-paste
+libnotify                      # notify-send
+jq                             # JSON tool used by screenshot script
+
+# --- Desktop glue ---
+networkmanager-applet          # tray network icon (nm-applet)
+playerctl                      # media keys
+brightnessctl                  # laptop brightness keys
+pavucontrol                    # volume mixer GUI (usually already installed)
+
+# --- Fonts ---
+ttf-jetbrains-mono-nerd        # icons/glyphs for waybar + terminal

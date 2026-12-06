@@ -1,0 +1,173 @@
+# ⚡ hyprland-setup
+
+**A custom RGB-gaming-themed [Hyprland](https://hyprland.org) setup for Arch / EndeavourOS — designed to coexist with KDE Plasma so you can switch desktops at login. No dual boot, no risk to your current setup.**
+
+Built for hybrid AMD + NVIDIA laptops, with one-command install, session switching, memory cleanup and VM teardown tools included.
+
+---
+
+## ✨ Features
+
+| | |
+|---|---|
+| 🎮 **RGB gaming theme** | Neon magenta / cyan / purple gradient borders, glow effects, animated workspace switcher, blurred layers |
+| 🔀 **Coexists with KDE Plasma** | Installs as a *second session* — pick Hyprland or Plasma on the SDDM login screen (gear icon). Plasma is never touched. |
+| 🟢 **NVIDIA-ready** | Pre-tuned env vars + cursor fixes for RTX 40-series on Wayland (AMD iGPU friendly too) |
+| 🧹 **`memory-cleanup`** | Drops kernel caches, vacuums the journal, prunes package caches, TRIMs the SSD — reports RAM before/after |
+| 🗑️ **`vm-teardown`** | Interactive libvirt VM deletion: destroy → undefine → wipe disks, plus orphaned-image scan and storage purge |
+| 🔁 **`switch-session`** | Set the default session (Hyprland / Plasma / last-used) or launch it from a TTY |
+| 📸 **`shot`** | Screenshot to clipboard + `~/Pictures/Screenshots` (region / screen / window) |
+| 📦 **Lean** | ~15 packages, **all from the official repos — no AUR**, no heavy widget frameworks |
+
+## 🖼️ Look
+
+Dark base, neon gradient accents, rounded corners, blur and glow — matching wallpaper included (`config/hypr/wallpaper.png`, generated with ImageMagick).
+
+- **Bar (waybar):** glowing gradient clock, color-coded CPU/RAM/network/volume/battery, blinking low-battery states
+- **Launcher (wofi):** neon-bordered fuzzy app search
+- **Notifications (mako):** magenta borders, red urgency glow
+- **Lock (hyprlock):** blurred wallpaper, giant clock, neon input field
+- **Terminal (kitty):** matching neon palette
+
+---
+
+## 🚀 Install (Arch / EndeavourOS)
+
+```bash
+git clone https://github.com/CodeCraftsmanRaj/hyprland-setup.git
+cd hyprland-setup
+./install.sh
+```
+
+That's it — one command. It installs packages (sudo), **backs up** any existing `~/.config/{hypr,waybar,wofi,mako,kitty}`, symlinks the repo configs in, and registers the session.
+
+### Then switch desktops
+
+1. **Log out** of Plasma (or reboot).
+2. On the SDDM login screen click the **gear icon** (bottom-right).
+3. Choose **Hyprland** → log in. SDDM remembers your choice — switching back to Plasma is the same gear icon.
+
+Or manage the default session from the command line:
+
+```bash
+switch-session list        # show current + available sessions
+switch-session hyprland    # default → Hyprland
+switch-session plasma      # default → Plasma
+switch-session auto         # back to "remember last used"
+```
+
+> From a TTY (`Ctrl+Alt+F3`) `switch-session hyprland` launches Hyprland directly.
+
+---
+
+## 🎹 Keybinds
+
+| Bind | Action |
+|---|---|
+| `SUPER + Enter` | Terminal (kitty) |
+| `SUPER + R` | App launcher (wofi) |
+| `SUPER + E` | File manager (Dolphin) |
+| `SUPER + B` | Browser (Chrome) |
+| `SUPER + Q` | Close window |
+| `SUPER + SHIFT + Q` | Exit Hyprland (→ back to SDDM) |
+| `SUPER + 1…9` | Switch workspace |
+| `SUPER + SHIFT + 1…9` | Move window to workspace |
+| `SUPER + ←↑↓→` | Move focus |
+| `SUPER + F` | Fullscreen |
+| `SUPER + V` | Toggle floating |
+| `SUPER + J` | Toggle split (dwindle) |
+| `SUPER + SHIFT + V` | Clipboard history (cliphist) |
+| `SUPER + L` | Lock screen (hyprlock) |
+| `Print` / `SHIFT + Print` | Screenshot area / full screen |
+| `SUPER + SHIFT + M` | 🧹 **Run memory-cleanup** |
+| `SUPER + SHIFT + X` | 🗑️ **Run vm-teardown** |
+| `XF86*` | Volume / brightness / media keys |
+
+---
+
+## 🛠️ The tooling
+
+### `memory-cleanup` — when RAM gets tight
+
+```bash
+memory-cleanup          # safe cleanup, asks before anything destructive
+memory-cleanup --yes    # no prompts
+memory-cleanup --deep   # also clears ~/.cache, Trash, recycles swap
+```
+
+Standard pass: drop page/dentry/inode caches → journal vacuumed to 150 MB → package cache pruned (keeps last 2 versions) → thumbnail/shader caches cleared → SSD TRIM. Prints a **before/after** RAM report + top 5 memory consumers.
+
+### `vm-teardown` — delete VMs, reclaim disk
+
+```bash
+vm-teardown             # pick a VM from a list, double-confirmed delete
+vm-teardown --all       # nuke every VM (type DELETE to confirm)
+vm-teardown --orphans   # find .qcow2/.img files no VM uses, offer deletion
+vm-teardown --purge     # wipe /var/lib/libvirt/{images,nvram,save,swaps}
+```
+
+Every destructive step requires explicit confirmation. Reports freed space at the end.
+
+### `shot` — screenshots
+
+```bash
+shot area      # region → clipboard + ~/Pictures/Screenshots
+shot screen    # full screen
+shot window    # active window
+```
+
+---
+
+## 📁 Structure
+
+```
+hyprland-setup/
+├── install.sh              # one-command installer (backup + symlink)
+├── uninstall.sh            # restore backups (--purge removes packages)
+├── packages.txt            # every package, annotated
+├── config/
+│   ├── hypr/               # hyprland, hyprpaper, hyprlock, hypridle, wallpaper
+│   ├── waybar/             # bar config + RGB theme
+│   ├── wofi/               # launcher
+│   ├── mako/               # notifications
+│   └── kitty/              # terminal
+└── scripts/
+    ├── memory-cleanup.sh   # → memory-cleanup
+    ├── vm-teardown.sh      # → vm-teardown
+    ├── switch-session.sh   # → switch-session
+    └── shot.sh             # → shot
+```
+
+Configs are **symlinked**, so you can `git pull` in this repo and re-run `./install.sh` to update, or edit files directly.
+
+---
+
+## ❓ FAQ
+
+**Will this mess up my KDE Plasma setup?**
+No. It only adds packages and symlinks config folders that Plasma doesn't use (`hypr`, `waybar`, `wofi`, `mako`, `kitty`). Existing configs are backed up to `~/.config/backups/hyprland-setup-*/` first. To undo: `./uninstall.sh`.
+
+**How do I switch desktops?**
+Log out → gear icon on the SDDM screen → pick Hyprland or Plasma. Or `switch-session hyprland|plasma`.
+
+**Memory issues?**
+Run `memory-cleanup --deep`. If the memory hogs are libvirt VMs, run `vm-teardown --all` to delete them and reclaim both RAM and disk.
+
+**NVIDIA-specific notes**
+`hyprland.conf` sets `AQ_DRM_NO_MODIFIERS`, `GBM_BACKEND=nvidia-drm`, and `cursor { no_hardware_cursors = true }`. Kernel modeset must be `Y` (it is by default on EndeavourOS with the nvidia driver).
+
+---
+
+## 🧹 Uninstall
+
+```bash
+./uninstall.sh            # remove symlinks, restore your old configs
+./uninstall.sh --purge    # also remove the installed packages
+```
+
+## 📄 License
+
+[MIT](LICENSE) — use it, fork it, rice it.
+
+---
+Made with ❤️ by **CodeCraftsmanRaj** — if it helped, star ⭐ the repo!

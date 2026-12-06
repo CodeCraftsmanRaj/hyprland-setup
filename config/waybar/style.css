@@ -1,0 +1,144 @@
+/* ═══════════════════════════════════════════════════════════════
+   waybar — RGB gaming theme
+   ═══════════════════════════════════════════════════════════════ */
+
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: rgba(10, 10, 18, 0.82);
+    color: #eaeaff;
+    border: 1px solid rgba(255, 45, 149, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(255, 45, 149, 0.18),
+                0 0 40px rgba(0, 229, 255, 0.10);
+}
+
+/* ── workspaces ────────────────────────────────────────────────── */
+#workspaces {
+    background: rgba(21, 21, 39, 0.9);
+    border-radius: 10px;
+    margin: 4px 4px 4px 6px;
+    padding: 0 4px;
+}
+
+#workspaces button {
+    background: transparent;
+    color: #6b6b8a;
+    padding: 0 8px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+#workspaces button.active {
+    background: linear-gradient(135deg, #ff2d95, #b537ff);
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(255, 45, 149, 0.55);
+}
+
+#workspaces button.urgent {
+    background: #ff3b3b;
+    color: #ffffff;
+    animation: blink 1s infinite alternate;
+}
+
+#workspaces button:hover {
+    color: #00e5ff;
+}
+
+/* ── window title ──────────────────────────────────────────────── */
+#window {
+    color: #9d9dc4;
+    font-style: italic;
+    padding: 0 10px;
+}
+
+/* ── clock (center, glowing) ───────────────────────────────────── */
+#clock {
+    background: linear-gradient(135deg, rgba(255, 45, 149, 0.9), rgba(181, 55, 255, 0.9));
+    color: #ffffff;
+    font-weight: bold;
+    padding: 0 16px;
+    margin: 4px 6px;
+    border-radius: 10px;
+    box-shadow: 0 0 14px rgba(181, 55, 255, 0.5);
+}
+
+/* ── shared module style ───────────────────────────────────────── */
+.modules-right > widget {
+    background: rgba(21, 21, 39, 0.9);
+    border-radius: 10px;
+    margin: 4px 2px;
+    padding: 0 2px;
+}
+
+#cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray, #custom-power {
+    background: rgba(21, 21, 39, 0.9);
+    color: #cfcfe8;
+    padding: 0 10px;
+    margin: 4px 2px;
+    border-radius: 10px;
+}
+
+#custom-power {
+    color: #ff5c7a;
+    margin-right: 6px;
+    padding: 0 12px;
+}
+
+#custom-power:hover {
+    background: rgba(255, 60, 60, 0.25);
+    box-shadow: 0 0 10px rgba(255, 60, 60, 0.5);
+}
+
+#cpu {
+    color: #00e5ff;
+}
+#memory {
+    color: #b537ff;
+}
+#network {
+    color: #4dff9f;
+}
+#pulseaudio {
+    color: #ffd166;
+}
+#backlight {
+    color: #7aa2ff;
+}
+
+/* ── battery states ────────────────────────────────────────────── */
+#battery {
+    color: #4dff9f;
+}
+#battery.warning:not(.charging) {
+    color: #ffd166;
+}
+#battery.critical:not(.charging) {
+    color: #ff3b3b;
+    animation: blink 1s infinite alternate;
+}
+#battery.charging {
+    color: #00e5ff;
+}
+
+#tray {
+    color: #cfcfe8;
+}
+
+/* ── animations ─────────────────────────────────────────────────── */
+@keyframes blink {
+    to { opacity: 0.35; }
+}
+
+tooltip {
+    background: rgba(13, 13, 23, 0.95);
+    border: 1px solid rgba(0, 229, 255, 0.5);
+    border-radius: 8px;
+    color: #eaeaff;
+}
