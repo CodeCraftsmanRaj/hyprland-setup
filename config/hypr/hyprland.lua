@@ -30,10 +30,9 @@ hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
 
--- NVIDIA
+-- NVIDIA (hybrid AMD iGPU + NVIDIA dGPU: do not force GBM_BACKEND/GLX globally,
+-- as it crashes EGL/Wayland apps like kitty when the display is on the AMD iGPU)
 hl.env("LIBVA_DRIVER_NAME", "nvidia")
-hl.env("GBM_BACKEND", "nvidia-drm")
-hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 hl.env("NVD_BACKEND", "direct")
 hl.env("AQ_DRM_NO_MODIFIERS", "1")
 
