@@ -33,6 +33,7 @@ SUPER + ALT + S / -     Minimize window to scratchpad
 SUPER + SHIFT + V       Clipboard history (Wofi + cliphist)
 SUPER + SHIFT + N       Toggle Do Not Disturb (Mako)
 SUPER + G               Toggle Game Mode (disable blur/animations for max FPS)
+SUPER + ALT + W         Wallpaper switcher (~/Pictures/Wallpapers)
 SUPER + SHIFT + B       Toggle / reload Waybar
 Print / SUPER+SHIFT+S   Screenshot (region)
 SHIFT + Print           Screenshot (full screen)

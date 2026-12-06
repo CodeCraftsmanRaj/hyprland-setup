@@ -8,12 +8,14 @@
     "margin-right": 10,
 
     "modules-left": [
+        "custom/launcher",
         "hyprland/workspaces",
         "wlr/taskbar"
     ],
     "modules-center": [
         "clock",
-        "mpris"
+        "mpris",
+        "custom/weather"
     ],
     "modules-right": [
         "tray",
@@ -27,6 +29,20 @@
         "battery",
         "custom/power"
     ],
+
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip-format": "Left: Apps · Right: Keybinds · Middle: Power",
+        "on-click": "wofi --show drun",
+        "on-click-right": "sh -c 'if [ -x \"$HOME/.local/bin/keybinds\" ]; then exec \"$HOME/.local/bin/keybinds\"; else exec \"$HOME/hyprland-setup/scripts/keybinds.sh\"; fi'",
+        "on-click-middle": "sh -c 'if [ -x \"$HOME/.local/bin/powermenu\" ]; then exec \"$HOME/.local/bin/powermenu\"; else exec \"$HOME/hyprland-setup/scripts/powermenu.sh\"; fi'"
+    },
+
+    "custom/weather": {
+        "exec": "curl -sf --max-time 3 'https://wttr.in/?format=%c+%t' | tr -s ' ' || true",
+        "interval": 1800,
+        "tooltip": false
+    },
 
     "hyprland/workspaces": {
         "disable-scroll": true,

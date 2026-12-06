@@ -19,6 +19,23 @@ window#waybar {
                 0 0 18px rgba(0, 229, 255, 0.14);
 }
 
+/* ── launcher / profile button ─────────────────────────────────── */
+#custom-launcher {
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(181, 55, 255, 0.25));
+    color: #00e5ff;
+    font-size: 16px;
+    padding: 0 12px;
+    margin: 4px 2px 4px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+}
+
+#custom-launcher:hover {
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.45), rgba(255, 45, 149, 0.45));
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+}
+
 /* ── workspaces ────────────────────────────────────────────────── */
 #workspaces {
     background: rgba(255, 255, 255, 0.06);
@@ -109,6 +126,15 @@ window#waybar {
 #mpris.paused {
     color: #7c7ca6;
     border-color: transparent;
+}
+
+#custom-weather {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: #7af0ff;
+    padding: 0 10px;
+    margin: 4px 2px;
+    border-radius: 10px;
 }
 
 /* ── shared module style ───────────────────────────────────────── */

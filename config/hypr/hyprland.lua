@@ -260,6 +260,7 @@ hl.bind(mainMod .. " + H",         hl.dsp.exec_cmd(script_cmd("keybinds")))
 hl.bind(mainMod .. " + slash",     hl.dsp.exec_cmd(script_cmd("keybinds")))
 hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd(script_cmd("window-switcher")))
 hl.bind(mainMod .. " + G",         hl.dsp.exec_cmd(script_cmd("gamemode")))
+hl.bind(mainMod .. " + ALT + W",   hl.dsp.exec_cmd(script_cmd("wallpaper")))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("sh -c 'pkill -x waybar || waybar &'"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("makoctl mode -t do-not-disturb"))
 

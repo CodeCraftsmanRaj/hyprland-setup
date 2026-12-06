@@ -85,6 +85,7 @@ switch-session auto         # back to "remember last used"
 | `SUPER + H` / `SUPER + /` | Searchable keybinds cheatsheet |
 | `SUPER + W` | Fuzzy window switcher (all open windows) |
 | `SUPER + G` | Toggle Game Mode (disable blur/animations for max FPS) |
+| `SUPER + ALT + W` | Wallpaper switcher (`~/Pictures/Wallpapers`) |
 | `SUPER + SHIFT + B` / `SUPER + SHIFT + N` | Toggle Waybar / Do Not Disturb |
 | `Print` / `SHIFT + Print` | Screenshot area / full screen |
 | `SUPER + SHIFT + M` | 🧹 **Run memory-cleanup** |
