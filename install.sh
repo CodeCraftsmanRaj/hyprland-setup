@@ -30,7 +30,7 @@ PACKAGES=(
     # screenshots + clipboard
     grim slurp wl-clipboard libnotify jq
     # desktop glue
-    networkmanager-applet playerctl brightnessctl pavucontrol
+    network-manager-applet playerctl brightnessctl pavucontrol
     # fonts
     ttf-jetbrains-mono-nerd
 )

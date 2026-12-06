@@ -27,7 +27,7 @@ libnotify                      # notify-send
 jq                             # JSON tool used by screenshot script
 
 # --- Desktop glue ---
-networkmanager-applet          # tray network icon (nm-applet)
+network-manager-applet          # tray network icon (nm-applet)
 playerctl                      # media keys
 brightnessctl                  # laptop brightness keys
 pavucontrol                    # volume mixer GUI (usually already installed)

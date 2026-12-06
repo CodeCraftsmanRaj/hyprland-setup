@@ -18,7 +18,7 @@ SCRIPTS=(memory-cleanup vm-teardown switch-session shot)
 PACKAGES=(
     hyprland xdg-desktop-portal-hyprland hyprpaper hyprlock hypridle
     waybar wofi mako cliphist kitty grim slurp wl-clipboard
-    networkmanager-applet playerctl brightnessctl ttf-jetbrains-mono-nerd
+    network-manager-applet playerctl brightnessctl ttf-jetbrains-mono-nerd
 )
 
 PURGE=0
