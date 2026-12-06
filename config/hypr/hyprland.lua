@@ -8,7 +8,7 @@
 local home      = os.getenv("HOME")
 local terminal  = "kitty"
 local fileMgr   = "dolphin"
-local menu      = "wofi --show drun"
+local menu      = "sh -c 'pkill -x wofi || exec wofi --show drun'"
 local browser   = "google-chrome-stable"
 local scripts   = home .. "/.local/bin"
 local repo_bin  = home .. "/hyprland-setup/scripts"
@@ -21,7 +21,16 @@ end
 
 local mainMod = "SUPER"
 
--- ── Monitor ──────────────────────────────────────────────────────
+-- auto-close Wofi when clicking outside it (requires normal_window=true in wofi/config)
+local wofi_open = false
+hl.on("window.active", function(w)
+    if w ~= nil and w.class == "wofi" then
+        wofi_open = true
+    elseif wofi_open then
+        wofi_open = false
+        hl.exec_cmd("pkill -x wofi")
+    end
+end)
 hl.monitor({
     output   = "",
     mode     = "preferred",
@@ -224,6 +233,14 @@ hl.window_rule({
     match  = { class = "^(xdg-desktop-portal-gtk|org\\.freedesktop\\.impl\\.portal\\.desktop\\.kde)$" },
     float  = true,
     center = true,
+})
+
+hl.window_rule({
+    name   = "float-wofi",
+    match  = { class = "^wofi$" },
+    float  = true,
+    center = true,
+    pin    = true,
 })
 
 hl.window_rule({

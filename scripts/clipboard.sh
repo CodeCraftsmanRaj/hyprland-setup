@@ -4,6 +4,8 @@
 #
 set -euo pipefail
 
+pkill -x wofi && exit 0 || true
+
 choice="$(
     {
         printf '🗑️  Clear clipboard history\n'

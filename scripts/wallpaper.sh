@@ -5,6 +5,8 @@
 #
 set -euo pipefail
 
+pkill -x wofi && exit 0 || true
+
 WALL_DIR="$HOME/Pictures/Wallpapers"
 DEFAULT_WALL="$HOME/.config/hypr/wallpaper.png"
 

@@ -36,7 +36,7 @@ PACKAGES=(
 )
 
 CONFIG_DIRS=(hypr waybar wofi mako kitty)
-SCRIPTS=(memory-cleanup vm-teardown switch-session shot keybinds gamemode window-switcher powermenu wallpaper calc osd clipboard emoji)
+SCRIPTS=(memory-cleanup vm-teardown switch-session shot keybinds gamemode window-switcher powermenu wallpaper calc osd clipboard emoji minimize)
 
 c_ok()   { printf '\033[1;32m%s\033[0m\n' "$*"; }
 c_info() { printf '\033[1;36m%s\033[0m\n' "$*"; }

@@ -10,7 +10,8 @@
     "modules-left": [
         "custom/launcher",
         "hyprland/workspaces",
-        "wlr/taskbar"
+        "wlr/taskbar",
+        "custom/minimize"
     ],
     "modules-center": [
         "clock",
@@ -35,9 +36,17 @@
     "custom/launcher": {
         "format": "󰣇",
         "tooltip-format": "Left: Apps · Right: Keybinds · Middle: Power",
-        "on-click": "wofi --show drun",
+        "on-click": "sh -c 'pkill -x wofi || exec wofi --show drun'",
         "on-click-right": "sh -c 'if [ -x \"$HOME/.local/bin/keybinds\" ]; then exec \"$HOME/.local/bin/keybinds\"; else exec \"$HOME/hyprland-setup/scripts/keybinds.sh\"; fi'",
         "on-click-middle": "sh -c 'if [ -x \"$HOME/.local/bin/powermenu\" ]; then exec \"$HOME/.local/bin/powermenu\"; else exec \"$HOME/hyprland-setup/scripts/powermenu.sh\"; fi'"
+    },
+
+    "custom/minimize": {
+        "exec": "sh -c 'if [ -x \"$HOME/.local/bin/minimize\" ]; then exec \"$HOME/.local/bin/minimize\" status; else exec \"$HOME/hyprland-setup/scripts/minimize.sh\" status; fi'",
+        "return-type": "json",
+        "interval": 1,
+        "on-click": "sh -c 'if [ -x \"$HOME/.local/bin/minimize\" ]; then exec \"$HOME/.local/bin/minimize\" toggle; else exec \"$HOME/hyprland-setup/scripts/minimize.sh\" toggle; fi'",
+        "on-click-right": "sh -c 'if [ -x \"$HOME/.local/bin/minimize\" ]; then exec \"$HOME/.local/bin/minimize\" hide; else exec \"$HOME/hyprland-setup/scripts/minimize.sh\" hide; fi'"
     },
 
     "custom/weather": {
@@ -68,8 +77,8 @@
         "icon-size": 16,
         "all-outputs": false,
         "tooltip-format": "{title}",
-        "on-click": "minimize-raise",
-        "on-click-right": "minimize",
+        "on-click": "activate",
+        "on-click-right": "fullscreen",
         "on-click-middle": "close",
         "ignore-list": [
             "wofi"

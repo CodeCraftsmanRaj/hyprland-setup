@@ -103,6 +103,26 @@ window#waybar {
     color: #00e5ff;
 }
 
+#custom-minimize {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #9d9dc4;
+    padding: 0 8px;
+    margin: 4px 2px;
+    border-radius: 10px;
+}
+
+#custom-minimize.has-minimized {
+    color: #00e5ff;
+    border-color: rgba(0, 229, 255, 0.4);
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+}
+
+#custom-minimize:hover {
+    color: #ffffff;
+    background: rgba(0, 229, 255, 0.2);
+}
+
 /* ── clock (center, glowing) ───────────────────────────────────── */
 #clock {
     background: linear-gradient(135deg, rgba(255, 45, 149, 0.9), rgba(181, 55, 255, 0.9));

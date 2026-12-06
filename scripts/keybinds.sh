@@ -4,6 +4,8 @@
 #
 set -euo pipefail
 
+pkill -x wofi && exit 0 || true
+
 cat <<'EOF' | wofi --dmenu --prompt 'Keybinds (Esc to close)' --width 640 --height 460 >/dev/null || true
 SUPER + Return          Open terminal (Kitty)
 SUPER + R               App launcher (Wofi)

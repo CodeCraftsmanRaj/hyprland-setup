@@ -4,6 +4,8 @@
 #
 set -euo pipefail
 
+pkill -x wofi && exit 0 || true
+
 choice="$(cat <<'EOF' | wofi --dmenu --prompt 'Emoji' --width 360 --height 360
 🔥 fire
 🚀 rocket

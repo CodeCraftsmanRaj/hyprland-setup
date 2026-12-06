@@ -9,3 +9,4 @@ insensitive=true
 hide_scroll=true
 image_size=28
 columns=1
+normal_window=true
