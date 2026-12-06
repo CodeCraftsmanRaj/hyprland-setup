@@ -1,11 +1,11 @@
 # mako — notifications (RGB gaming)
 
 font=JetBrainsMono Nerd Font 12
-background-color=#0d0d17ee
+background-color=#0e101cb8
 text-color=#eaeaff
-border-color=#ff2d95
-border-size=2
-border-radius=10
+border-color=#5ce1e6
+border-size=1
+border-radius=12
 padding=10
 margin=10
 width=340

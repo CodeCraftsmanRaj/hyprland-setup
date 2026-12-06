@@ -11,17 +11,18 @@
 }
 
 window#waybar {
-    background: rgba(10, 10, 18, 0.82);
+    background: rgba(14, 16, 28, 0.52);
     color: #eaeaff;
-    border: 1px solid rgba(255, 45, 149, 0.35);
-    border-radius: 12px;
-    box-shadow: 0 0 18px rgba(255, 45, 149, 0.18),
-                0 0 40px rgba(0, 229, 255, 0.10);
+    border: 1px solid rgba(180, 235, 255, 0.22);
+    border-radius: 14px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35),
+                0 0 18px rgba(0, 229, 255, 0.14);
 }
 
 /* ── workspaces ────────────────────────────────────────────────── */
 #workspaces {
-    background: rgba(21, 21, 39, 0.9);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 10px;
     margin: 4px 4px 4px 6px;
     padding: 0 4px;
@@ -53,7 +54,8 @@ window#waybar {
 
 /* ── taskbar (click to focus / minimize-raise) ─────────────────── */
 #taskbar {
-    background: rgba(21, 21, 39, 0.9);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 10px;
     margin: 4px 4px;
     padding: 0 4px;
@@ -96,12 +98,12 @@ window#waybar {
 }
 
 #mpris {
-    background: rgba(21, 21, 39, 0.9);
+    background: rgba(255, 255, 255, 0.06);
     color: #4dff9f;
     padding: 0 12px;
     margin: 4px 4px;
     border-radius: 10px;
-    border: 1px solid rgba(77, 255, 159, 0.25);
+    border: 1px solid rgba(77, 255, 159, 0.28);
 }
 
 #mpris.paused {
@@ -111,14 +113,15 @@ window#waybar {
 
 /* ── shared module style ───────────────────────────────────────── */
 .modules-right > widget {
-    background: rgba(21, 21, 39, 0.9);
+    background: rgba(255, 255, 255, 0.06);
     border-radius: 10px;
     margin: 4px 2px;
     padding: 0 2px;
 }
 
 #cpu, #memory, #network, #pulseaudio, #backlight, #battery, #tray, #idle_inhibitor, #custom-dnd, #custom-power {
-    background: rgba(21, 21, 39, 0.9);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     color: #cfcfe8;
     padding: 0 10px;
     margin: 4px 2px;

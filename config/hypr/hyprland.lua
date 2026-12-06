@@ -84,22 +84,26 @@ hl.config({
     },
 
     decoration = {
-        rounding        = 10,
-        active_opacity   = 1.0,
-        inactive_opacity = 0.96,
+        rounding         = 14,
+        active_opacity   = 0.94,
+        inactive_opacity = 0.86,
 
         shadow = {
             enabled      = true,
-            range        = 16,
+            range        = 20,
             render_power = 3,
-            color        = 0x000000aa,
+            color        = 0x00000099,
         },
 
         blur = {
-            enabled          = true,
-            size             = 7,
-            passes           = 3,
-            vibrancy         = 0.28,
+            enabled           = true,
+            size              = 10,
+            passes            = 4,
+            vibrancy          = 0.35,
+            vibrancy_darkness = 0.25,
+            noise             = 0.015,
+            contrast          = 1.05,
+            brightness        = 0.95,
             new_optimizations = true,
         },
     },
