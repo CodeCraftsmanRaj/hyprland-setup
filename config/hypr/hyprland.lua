@@ -11,6 +11,12 @@ local fileMgr   = "dolphin"
 local menu      = "wofi --show drun"
 local browser   = "google-chrome-stable"
 local scripts   = home .. "/.local/bin"
+local repo_bin  = home .. "/hyprland-setup/scripts"
+
+local function script_cmd(name)
+    return string.format("sh -c 'if [ -x \"%s/%s\" ]; then exec \"%s/%s\"; else exec \"%s/%s.sh\"; fi'",
+        scripts, name, scripts, name, repo_bin, name)
+end
 
 local mainMod = "SUPER"
 
@@ -247,8 +253,14 @@ hl.bind(mainMod .. " + S",       hl.dsp.workspace.toggle_special("magic"))
 hl.bind(mainMod .. " + ALT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 hl.bind(mainMod .. " + minus",   hl.dsp.window.move({ workspace = "special:magic" }))
 
--- lock screen & notifications
+-- lock screen, power menu, cheatsheet, gamemode, switcher & notifications
 hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + Escape",    hl.dsp.exec_cmd(script_cmd("powermenu")))
+hl.bind(mainMod .. " + H",         hl.dsp.exec_cmd(script_cmd("keybinds")))
+hl.bind(mainMod .. " + slash",     hl.dsp.exec_cmd(script_cmd("keybinds")))
+hl.bind(mainMod .. " + W",         hl.dsp.exec_cmd(script_cmd("window-switcher")))
+hl.bind(mainMod .. " + G",         hl.dsp.exec_cmd(script_cmd("gamemode")))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("sh -c 'pkill -x waybar || waybar &'"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("makoctl mode -t do-not-disturb"))
 
 -- screenshots

@@ -81,7 +81,11 @@ switch-session auto         # back to "remember last used"
 | `SUPER + S` / `SUPER + ALT + S` | Toggle scratchpad / minimize window to scratchpad |
 | `SUPER + J` | Toggle split (dwindle) |
 | `SUPER + SHIFT + V` | Clipboard history (cliphist) |
-| `SUPER + L` | Lock screen (hyprlock) |
+| `SUPER + L` / `SUPER + Escape` | Lock screen (hyprlock) / Power menu |
+| `SUPER + H` / `SUPER + /` | Searchable keybinds cheatsheet |
+| `SUPER + W` | Fuzzy window switcher (all open windows) |
+| `SUPER + G` | Toggle Game Mode (disable blur/animations for max FPS) |
+| `SUPER + SHIFT + B` / `SUPER + SHIFT + N` | Toggle Waybar / Do Not Disturb |
 | `Print` / `SHIFT + Print` | Screenshot area / full screen |
 | `SUPER + SHIFT + M` | 🧹 **Run memory-cleanup** |
 | `SUPER + SHIFT + X` | 🗑️ **Run vm-teardown** |

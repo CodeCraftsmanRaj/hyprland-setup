@@ -169,6 +169,6 @@
     "custom/power": {
         "format": "⏻",
         "tooltip": false,
-        "on-click": "printf 'Lock\\nSuspend\\nReboot\\nShutdown\\n' | wofi --dmenu --prompt 'Power' --width 260 --height 210 | xargs -r -I{} sh -c 'case {} in Lock) hyprlock;; Suspend) systemctl suspend;; Reboot) systemctl reboot;; Shutdown) systemctl poweroff;; esac'"
+        "on-click": "sh -c 'if [ -x \"$HOME/.local/bin/powermenu\" ]; then exec \"$HOME/.local/bin/powermenu\"; else exec \"$HOME/hyprland-setup/scripts/powermenu.sh\"; fi'"
     }
 }
