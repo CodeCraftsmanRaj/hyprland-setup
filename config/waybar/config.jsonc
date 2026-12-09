@@ -21,22 +21,63 @@
     "modules-right": [
         "tray",
         "custom/updates",
-        "idle_inhibitor",
-        "custom/dnd",
-        "bluetooth",
-        "pulseaudio",
-        "network",
-        "backlight",
-        "cpu",
-        "memory",
-        "battery",
+        "group/tools",
+        "group/connect",
+        "group/system",
+        "group/energy",
         "custom/power"
     ],
+
+    "group/tools": {
+        "orientation": "inherit",
+        "modules": ["custom/clipboard", "custom/glass", "custom/theme", "idle_inhibitor", "custom/dnd"]
+    },
+    "group/connect": {
+        "orientation": "inherit",
+        "modules": ["bluetooth", "network", "pulseaudio", "backlight"]
+    },
+    "group/system": {
+        "orientation": "inherit",
+        "modules": ["cpu", "memory"]
+    },
+    "group/energy": {
+        "orientation": "inherit",
+        "modules": ["custom/powermode", "battery"]
+    },
+
+    "custom/clipboard": {
+        "format": "󰅍",
+        "tooltip-format": "Clipboard history (SUPER+C)",
+        "on-click": "sh -c '$HOME/.local/bin/clipboard'"
+    },
+    "custom/glass": {
+        "exec": "$HOME/.local/bin/glass status",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 9,
+        "on-click": "$HOME/.local/bin/glass toggle",
+        "on-click-right": "$HOME/.local/bin/glass solid"
+    },
+    "custom/theme": {
+        "format": "󰏘",
+        "tooltip-format": "Left: themes · Right: wallpapers · Middle: profile",
+        "on-click": "$HOME/.local/bin/theme",
+        "on-click-right": "$HOME/.local/bin/wallpaper",
+        "on-click-middle": "$HOME/.local/bin/profile-card"
+    },
+    "custom/powermode": {
+        "exec": "$HOME/.local/bin/powermode status",
+        "return-type": "json",
+        "interval": 10,
+        "signal": 8,
+        "on-click": "$HOME/.local/bin/powermode",
+        "on-click-right": "$HOME/.local/bin/powermode cycle"
+    },
 
     "custom/launcher": {
         "format": "󰣇",
         "tooltip-format": "Left: Apps · Right: Keybinds · Middle: Power",
-        "on-click": "sh -c 'pkill -x wofi || exec wofi --show drun'",
+        "on-click": "$HOME/.local/bin/launcher",
         "on-click-right": "sh -c 'if [ -x \"$HOME/.local/bin/keybinds\" ]; then exec \"$HOME/.local/bin/keybinds\"; else exec \"$HOME/hyprland-setup/scripts/keybinds.sh\"; fi'",
         "on-click-middle": "sh -c 'if [ -x \"$HOME/.local/bin/powermenu\" ]; then exec \"$HOME/.local/bin/powermenu\"; else exec \"$HOME/hyprland-setup/scripts/powermenu.sh\"; fi'"
     },
@@ -81,7 +122,7 @@
         "on-click-right": "fullscreen",
         "on-click-middle": "close",
         "ignore-list": [
-            "wofi"
+            "rofi"
         ]
     },
 
@@ -141,9 +182,9 @@
     },
 
     "network": {
-        "format-wifi": "󰤨  {signalStrength}%",
-        "format-ethernet": "󰈀  {ipaddr}",
-        "format-disconnected": "󰤮  off",
+        "format-wifi": "󰤨 {signalStrength}%",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤮",
         "tooltip-format-wifi": "{essid} ({signalStrength}%) · {ipaddr}/{cidr}",
         "tooltip-format": "{ifname}: {ipaddr}/{cidr}",
         "on-click": "nm-connection-editor"

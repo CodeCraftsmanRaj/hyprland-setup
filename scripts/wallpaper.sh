@@ -1,41 +1,66 @@
 #!/usr/bin/env bash
 #
-# wallpaper — pick and apply a wallpaper live via Wofi + hyprpaper
-# Looks in ~/.config/hypr/wallpapers, ~/.config/hypr/wallpaper.png, and ~/Pictures/Wallpapers
+# wallpaper — thumbnail picker + hyprpaper control
+# Looks in ~/.config/hypr/wallpapers and ~/Pictures/Wallpapers
+#   wallpaper            pick (Rofi grid)
+#   wallpaper next       next wallpaper
+#   wallpaper set FILE
+#   wallpaper restore    re-apply the last one (used at login)
 #
 set -euo pipefail
 
-pkill -x wofi && exit 0 || true
-
-REPO_WALLS="$HOME/.config/hypr/wallpapers"
-WALL_DIR="$HOME/Pictures/Wallpapers"
 DEFAULT_WALL="$HOME/.config/hypr/wallpaper.png"
 STATE_FILE="$HOME/.config/hypr/current-wallpaper.local"
 
 candidates() {
     [ -f "$DEFAULT_WALL" ] && echo "$DEFAULT_WALL"
-    for dir in "$REPO_WALLS" "$WALL_DIR"; do
-        if [ -d "$dir" ]; then
-            find "$dir" -maxdepth 2 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) | sort
-        fi
+    local dir
+    for dir in "$HOME/.config/hypr/wallpapers" "$HOME/Pictures/Wallpapers"; do
+        [ -d "$dir/" ] || continue
+        find "$dir/" -maxdepth 2 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) | sort
     done
 }
 
-choice="$(candidates | wofi --dmenu --prompt 'Wallpaper' --width 600 --height 360)" || exit 0
-[ -n "$choice" ] || exit 0
+send() {
+    hyprctl hyprpaper wallpaper ",$1,cover" >/dev/null 2>&1 ||
+    hyprctl hyprpaper wallpaper ",$1"       >/dev/null 2>&1 ||
+    hyprctl hyprpaper reload ",$1"          >/dev/null 2>&1
+}
 
-if ! pgrep -x hyprpaper >/dev/null 2>&1; then
-    nohup hyprpaper >/dev/null 2>&1 &
-    sleep 0.5
-fi
+apply() {
+    local file="$1"
+    [ -f "$file" ] || { echo "no such file: $file" >&2; return 1; }
+    printf '%s\n' "$file" > "$STATE_FILE"
+    # keep the lock screen on the same picture
+    local lock="$HOME/.config/hypr/colors.conf"
+    [ -f "$lock" ] && sed -i "s|^\$wallpaper = .*|\$wallpaper = $file|" "$lock"
+    if ! pgrep -x hyprpaper >/dev/null 2>&1; then
+        nohup hyprpaper >/dev/null 2>&1 &
+        sleep 0.5
+    fi
+    send "$file" || { notify-send -u critical "Wallpaper failed" "hyprpaper rejected $file"; return 1; }
+}
 
-printf '%s\n' "$choice" > "$STATE_FILE"
-
-if hyprctl hyprpaper wallpaper ",$choice,cover" >/dev/null 2>&1 \
-   || hyprctl hyprpaper wallpaper ",$choice" >/dev/null 2>&1 \
-   || hyprctl hyprpaper reload ",$choice" >/dev/null 2>&1; then
-    notify-send -u low "Wallpaper updated" "$(basename "$choice")"
-else
-    notify-send -u critical "Wallpaper failed" "hyprpaper IPC rejected $choice"
-    exit 1
-fi
+case "${1:-pick}" in
+    set) apply "${2:?usage: wallpaper set FILE}" ;;
+    restore)
+        file="$(cat "$STATE_FILE" 2>/dev/null || true)"
+        [ -f "$file" ] || exit 0
+        for _ in 1 2 3 4 5 6 7 8; do send "$file" && exit 0; sleep 0.4; done
+        ;;
+    next)
+        mapfile -t walls < <(candidates)
+        cur="$(cat "$STATE_FILE" 2>/dev/null || true)"
+        n=0
+        for i in "${!walls[@]}"; do [ "${walls[$i]}" = "$cur" ] && n=$(((i + 1) % ${#walls[@]})); done
+        apply "${walls[$n]}"
+        ;;
+    pick)
+        pkill -x rofi && exit 0
+        mapfile -t walls < <(candidates)
+        i="$(for w in "${walls[@]}"; do n="${w##*/}"; printf '%s\0icon\x1f%s\n' "${n%.*}" "$w"; done |
+             rofi -dmenu -i -p 'Wallpaper' -format i -show-icons -theme grid)" || exit 0
+        [ -n "$i" ] && apply "${walls[$i]}"
+        ;;
+    *) echo "usage: wallpaper [pick|next|set FILE|restore]" >&2; exit 1 ;;
+esac

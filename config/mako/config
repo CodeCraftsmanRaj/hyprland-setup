@@ -1,12 +1,8 @@
-# mako — notifications (RGB gaming)
+# mako — notifications (colours come from `theme`)
 
 font=JetBrainsMono Nerd Font 11
-background-color=#0e101cb8
-text-color=#eaeaff
-border-color=#5ce1e6
 border-size=1
 border-radius=12
-progress-color=over #00e5ff40
 padding=10
 margin=10
 width=340
@@ -20,13 +16,13 @@ ignore-timeout=0
 anchor=top-right
 layer=overlay
 
+include=~/.config/mako/colors
+
 # urgency=critical → red glow
 [urgency=critical]
 border-color=#ff3b3b
 default-timeout=0
 text-color=#ffd7d7
 
-# urgency=low → calm cyan
-[urgency=low]
-border-color=#00e5ff
-text-color=#9fdcff
+[mode=do-not-disturb]
+invisible=1

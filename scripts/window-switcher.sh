@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
 #
-# window-switcher — fuzzy-search and focus any open window via Wofi
+# window-switcher — fuzzy-search and focus any open window via Rofi
 #
 set -euo pipefail
 
-pkill -x wofi && exit 0 || true
+pkill -x rofi && exit 0 || true
 
-choice="$(
-    hyprctl clients -j | jq -r '
-        .[] | select(.mapped == true) |
-        "\(.address)\t[\(.workspace.name)] \(.class): \(.title)"
-    ' | wofi --dmenu --prompt 'Windows' --width 640 --height 380
+clients="$(hyprctl clients -j | jq '[.[] | select(.mapped == true)]')"
+
+index="$(
+    jq -r '.[] | "[\(.workspace.name)]  \(.class): \(.title)\u0000icon\u001f\(.class)"' <<<"$clients" |
+        rofi -dmenu -i -p 'Windows' -format i -show-icons -theme list
 )" || exit 0
+[ -n "$index" ] || exit 0
 
-addr="${choice%%$'\t'*}"
-[ -n "$addr" ] && hyprctl dispatch focuswindow "address:$addr" >/dev/null
+addr="$(jq -r --argjson i "$index" '.[$i].address' <<<"$clients")"
+hyprctl dispatch "hl.dsp.focus({ window = \"address:$addr\" })" >/dev/null

@@ -16,14 +16,14 @@ echo "══ hypr-doctor ══════════════════�
 
 # 1. packages
 echo "Packages:"
-for p in hyprland waybar wofi mako kitty hyprpaper hyprlock hypridle \
+for p in hyprland waybar rofi mako kitty hyprpaper hyprlock hypridle \
          xdg-desktop-portal-hyprland grim slurp wl-clipboard cliphist; do
     if pacman -Q "$p" >/dev/null 2>&1; then ok "$p"; else bad "$p missing  →  sudo pacman -S $p"; fi
 done
 
 # 2. config symlinks
 echo "Config links:"
-for d in hypr waybar wofi mako kitty; do
+for d in hypr waybar rofi mako kitty; do
     t="$HOME/.config/$d"
     if [ -L "$t" ] && [ -e "$t" ]; then ok "~/.config/$d → $(readlink "$t")"
     elif [ -e "$t" ]; then warn "~/.config/$d exists but is NOT linked to the repo"
@@ -51,7 +51,7 @@ fi
 
 # 5. helper scripts
 echo "Tools:"
-for s in memory-cleanup vm-teardown switch-session shot; do
+for s in memory-cleanup vm-teardown switch-session shot theme glass powermode launcher; do
     if command -v "$s" >/dev/null 2>&1; then ok "$s in PATH"; else bad "$s not in ~/.local/bin"; fi
 done
 

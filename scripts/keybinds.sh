@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 #
-# keybinds — searchable Wofi cheatsheet of Hyprland shortcuts (JaKooLit-inspired)
+# keybinds — searchable Rofi cheatsheet of Hyprland shortcuts (JaKooLit-inspired)
 #
 set -euo pipefail
 
-pkill -x wofi && exit 0 || true
+pkill -x rofi && exit 0 || true
 
-cat <<'EOF' | wofi --dmenu --prompt 'Keybinds (Esc to close)' --width 640 --height 460 >/dev/null || true
+cat <<'EOF' | rofi -dmenu -i -p 'Keybinds' -theme list -theme-str 'window { width: 760px; }' >/dev/null || true
 SUPER + Return          Open terminal (Kitty)
-SUPER + R               App launcher (Wofi)
+SUPER + R               App launcher (Rofi)
 SUPER + E               File manager (Dolphin)
-SUPER + B               Browser (Chrome)
+SUPER + B               Browser (Zen, else Chrome)
 SUPER + W               Window switcher (all open windows)
 SUPER + H / SUPER + /   Show this keybinds cheatsheet
 SUPER + Q               Close active window
@@ -32,11 +32,17 @@ SUPER + SHIFT + 1..9    Move window to workspace 1..9
 SUPER + SHIFT + ←/→     Move window to prev/next workspace
 SUPER + S               Toggle scratchpad (minimized windows)
 SUPER + ALT + S / -     Minimize window to scratchpad
-SUPER + SHIFT + V       Clipboard history (Wofi + cliphist)
+SUPER + SHIFT + V       Clipboard history (also SUPER + C)
 SUPER + .               Emoji & symbol picker (copies to clipboard)
 SUPER + SHIFT + N       Toggle Do Not Disturb (Mako)
 SUPER + G               Toggle Game Mode (disable blur/animations for max FPS)
-SUPER + ALT + W         Wallpaper switcher (~/Pictures/Wallpapers)
+SUPER + ALT + W         Wallpaper picker
+SUPER + SHIFT + W       Next wallpaper
+SUPER + SHIFT + T       Theme picker
+SUPER + O               Glass: frosted / clear
+SUPER + SHIFT + O       Glass: solid
+SUPER + SHIFT + P       Power mode (saver / balanced / performance)
+SUPER + I               Profile & quick settings
 SUPER + =               Quick calculator (copies result to clipboard)
 SUPER + SHIFT + R       Reload Hyprland config
 ALT + Print             Screenshot (active window)

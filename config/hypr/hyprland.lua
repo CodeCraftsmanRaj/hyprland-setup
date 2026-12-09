@@ -1,5 +1,5 @@
 -- ═══════════════════════════════════════════════════════════════
---  hyprland-setup :: hyprland.lua  (RGB gaming edition)
+--  hyprland-setup :: hyprland.lua  (themed glass edition)
 --  Hyprland 0.57+ Lua config — https://wiki.hypr.land/configuring/
 --  Tested with NVIDIA RTX 40-series + AMD iGPU hybrid laptops.
 --  Validate any change with:  Hyprland --verify-config
@@ -8,8 +8,6 @@
 local home      = os.getenv("HOME")
 local terminal  = "kitty"
 local fileMgr   = "dolphin"
-local menu      = "sh -c 'pkill -x wofi || exec wofi --show drun'"
-local browser   = "google-chrome-stable --ozone-platform-hint=auto --enable-features=WaylandLinuxDrmSyncobj"
 local scripts   = home .. "/.local/bin"
 local repo_bin  = home .. "/hyprland-setup/scripts"
 
@@ -21,16 +19,21 @@ end
 
 local mainMod = "SUPER"
 
--- auto-close Wofi when clicking outside it (requires normal_window=true in wofi/config)
-local wofi_open = false
-hl.on("window.active", function(w)
-    if w ~= nil and w.class == "wofi" then
-        wofi_open = true
-    elseif wofi_open then
-        wofi_open = false
-        hl.exec_cmd("pkill -x wofi")
-    end
-end)
+-- colours + glass mode, written by the `theme` and `glass` scripts
+local look = {
+    active_border    = { "rgba(ff2d95ff)", "rgba(00e5ffff)", "rgba(b537ffff)" },
+    inactive_border  = "rgba(151527ff)",
+    active_opacity   = 0.95,
+    inactive_opacity = 0.89,
+    blur             = true,
+    blur_size        = 8,
+    blur_passes      = 3,
+}
+local ok, saved = pcall(dofile, home .. "/.local/state/hyprsetup/look.lua")
+if ok and type(saved) == "table" then
+    for k, v in pairs(saved) do look[k] = v end
+end
+
 hl.monitor({
     output   = "",
     mode     = "preferred",
@@ -72,11 +75,10 @@ hl.on("hyprland.start", function ()
     hl.exec_cmd("systemctl --user start xdg-desktop-portal-hyprland.service")
     hl.exec_cmd("systemctl --user start xdg-desktop-portal.service")
 
-    -- desktop shell (small delay on waybar so dbus/tray settle cleanly on reboot)
+    -- desktop shell (colour files are generated first, then the bar and notifications)
     hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("sh -c 'sleep 0.8; w=$(cat \"$HOME/.config/hypr/current-wallpaper.local\" 2>/dev/null); [ -n \"$w\" ] && (hyprctl hyprpaper wallpaper \",$w,cover\" || hyprctl hyprpaper reload \",$w\")'")
-    hl.exec_cmd("sh -c 'sleep 0.4 && exec waybar'")
-    hl.exec_cmd("mako")
+    hl.exec_cmd(script_cmd("wallpaper", "restore"))
+    hl.exec_cmd("sh -c '\"$HOME/.local/bin/theme\" init; mako & sleep 0.4; exec waybar'")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("nm-applet --indicator")
 
@@ -92,8 +94,8 @@ hl.config({
         gaps_out          = 8,
         border_size       = 2,
         col = {
-            active_border   = { colors = { "rgba(ff2d95ff)", "rgba(00e5ffff)", "rgba(b537ffff)" }, angle = 45 },
-            inactive_border = "rgba(151527ff)",
+            active_border   = { colors = look.active_border, angle = 45 },
+            inactive_border = look.inactive_border,
         },
         layout          = "dwindle",
         resize_on_border = true,
@@ -102,8 +104,8 @@ hl.config({
 
     decoration = {
         rounding         = 14,
-        active_opacity   = 1.0,
-        inactive_opacity = 0.94,
+        active_opacity   = look.active_opacity,
+        inactive_opacity = look.inactive_opacity,
 
         shadow = {
             enabled      = true,
@@ -113,9 +115,9 @@ hl.config({
         },
 
         blur = {
-            enabled           = true,
-            size              = 10,
-            passes            = 4,
+            enabled           = look.blur,
+            size              = look.blur_size,
+            passes            = look.blur_passes,
             vibrancy          = 0.35,
             vibrancy_darkness = 0.25,
             noise             = 0.015,
@@ -238,17 +240,16 @@ hl.window_rule({
 
 hl.window_rule({
     name    = "opaque-browsers-media",
-    match   = { class = "^(google-chrome|Google-chrome|chromium|firefox|brave-browser|[Ss]potify|code|mpv|vlc)$" },
+    match   = { class = "^(google-chrome|Google-chrome|chromium|firefox|zen|zen-browser|app\\.zen_browser\\.zen|brave-browser|[Ss]potify|code|mpv|vlc)$" },
     opacity = "1.0 override 1.0 override 1.0 override",
     no_blur = true,
 })
 
+-- kitty draws its own transparency (background only), so text stays sharp
 hl.window_rule({
-    name   = "float-wofi",
-    match  = { class = "^wofi$" },
-    float  = true,
-    center = true,
-    pin    = true,
+    name    = "kitty-own-opacity",
+    match   = { class = "^kitty$" },
+    opacity = "1.0 override 1.0 override 1.0 override",
 })
 
 hl.window_rule({
@@ -264,13 +265,14 @@ hl.layer_rule({
     name  = "blur-waybar",
     match = { namespace = "^waybar$" },
     blur  = true,
-    ignore_alpha = 0.6,
+    ignore_alpha = 0.2,
 })
 
 hl.layer_rule({
-    name  = "blur-wofi",
-    match = { namespace = "^wofi$" },
+    name  = "blur-rofi",
+    match = { namespace = "^rofi$" },
     blur  = true,
+    ignore_alpha = 0.3,
 })
 
 hl.layer_rule({
@@ -284,8 +286,8 @@ hl.layer_rule({
 -- apps
 hl.bind(mainMod .. " + Return",  hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E",       hl.dsp.exec_cmd(fileMgr))
-hl.bind(mainMod .. " + R",       hl.dsp.exec_cmd(menu))
-hl.bind(mainMod .. " + B",       hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + R",       hl.dsp.exec_cmd(script_cmd("launcher")))
+hl.bind(mainMod .. " + B",       hl.dsp.exec_cmd(script_cmd("web")))
 
 -- window management
 hl.bind(mainMod .. " + Q",            hl.dsp.window.close())
@@ -300,6 +302,7 @@ hl.bind(mainMod .. " + T",            hl.dsp.group.toggle())
 
 -- clipboard history & emoji picker
 hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(script_cmd("clipboard")))
+hl.bind(mainMod .. " + C",         hl.dsp.exec_cmd(script_cmd("clipboard")))
 hl.bind(mainMod .. " + period",    hl.dsp.exec_cmd(script_cmd("emoji")))
 
 -- scratchpad / minimize
@@ -319,6 +322,14 @@ hl.bind(mainMod .. " + equal",     hl.dsp.exec_cmd(script_cmd("calc")))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("sh -c 'hyprctl reload && notify-send -u low Hyprland \"Config reloaded\"'"))
 hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("sh -c 'pkill -x waybar || waybar &'"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("makoctl mode -t do-not-disturb"))
+
+-- looks, power & profile
+hl.bind(mainMod .. " + O",         hl.dsp.exec_cmd(script_cmd("glass", "toggle")))
+hl.bind(mainMod .. " + SHIFT + O", hl.dsp.exec_cmd(script_cmd("glass", "solid")))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd(script_cmd("theme")))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(script_cmd("wallpaper", "next")))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(script_cmd("powermode")))
+hl.bind(mainMod .. " + I",         hl.dsp.exec_cmd(script_cmd("profile-card")))
 
 -- screenshots
 hl.bind("Print",                   hl.dsp.exec_cmd(scripts .. "/shot area"))

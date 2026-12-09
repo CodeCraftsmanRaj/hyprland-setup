@@ -1,0 +1,54 @@
+@import "base.rasi"
+
+window  { width: 940px; }
+mainbox { orientation: horizontal; children: [ "sidebar", "content" ]; }
+
+sidebar {
+    width:       260px;
+    expand:      false;
+    orientation: vertical;
+    padding:     22px 16px 16px 16px;
+    spacing:     6px;
+    border-radius: 18px 0px 0px 18px;
+    children:    [ "avatar", "textbox-greet", "textbox-user", "gap", "mode-switcher" ];
+}
+avatar {
+    expand:        false;
+    width:         96px;
+    padding:       48px;
+    margin:        0px 66px 6px 66px;
+    border:        3px;
+    border-color:  @accent;
+    border-radius: 100%;
+}
+textbox-greet, textbox-user {
+    expand:           false;
+    horizontal-align: 0.5;
+    background-color: @bg;
+    padding:          2px 8px;
+}
+textbox-greet { border-radius: 10px 10px 0px 0px; margin: 0px; text-color: @fg; }
+textbox-user  { border-radius: 0px 0px 10px 10px; margin: -6px 0px 0px 0px; text-color: @accent; font: "JetBrainsMono Nerd Font Bold 14"; }
+gap { expand: true; }
+
+mode-switcher {
+    expand:           false;
+    orientation:      vertical;
+    spacing:          4px;
+    padding:          8px;
+    background-color: @bg;
+    border-radius:    12px;
+}
+button {
+    padding:          8px 12px;
+    border-radius:    8px;
+    horizontal-align: 0.0;
+    cursor:           pointer;
+}
+button selected { background-color: @accent; text-color: @bg-solid; }
+
+content  { orientation: vertical; padding: 18px; spacing: 14px; children: [ "inputbar", "listview" ]; }
+listview { columns: 4; lines: 4; spacing: 8px; flow: horizontal; fixed-height: true; scrollbar: false; cycle: true; }
+element      { orientation: vertical; padding: 14px 6px 10px 6px; spacing: 8px; }
+element-icon { size: 48px; horizontal-align: 0.5; }
+element-text { horizontal-align: 0.5; }

@@ -1,48 +1,44 @@
 #!/usr/bin/env bash
 #
-# powermenu — Wofi power menu (Lock / Logout / Suspend / Reboot / Shutdown)
-#   powermenu          open Wofi menu
-#   powermenu logout   gracefully close apps & daemons, then exit Hyprland cleanly
+# powermenu — Rofi power menu (Lock / Suspend / Logout / Reboot / Shutdown)
+#   powermenu          open the menu
+#   powermenu logout   exit Hyprland and return to the login screen
 #
-set -euo pipefail
+# NOTE: with a Lua config, "hyprctl dispatch" takes Lua. The old
+# "hyprctl dispatch exit" fails, which is what caused the dead-end logout.
+#
+set -uo pipefail
 
 do_logout() {
-    if command -v hyprshutdown >/dev/null 2>&1; then
-        hyprshutdown
+    if [ "$(hyprctl dispatch 'hl.dsp.exit()' 2>&1)" = "ok" ]; then
         return 0
     fi
-
-    # Close client windows gracefully first so start-hyprland exits with 0 (no SDDM crash)
-    local cmds
-    cmds="$(hyprctl -j clients 2>/dev/null | jq -r '.[] | "dispatch closewindow address:\(.address);"' || true)"
-    if [ -n "$cmds" ]; then
-        hyprctl --batch "$cmds" >/dev/null 2>&1 || true
-        sleep 0.4
+    # fallback: let logind end the session so SDDM comes back
+    if [ -n "${XDG_SESSION_ID:-}" ]; then
+        loginctl terminate-session "$XDG_SESSION_ID"
+    else
+        notify-send -u critical "Logout failed" "Switch to a TTY (Ctrl+Alt+F3) and run: loginctl terminate-user $USER"
+        return 1
     fi
-
-    for p in waybar hyprpaper mako hypridle nm-applet; do
-        pkill -TERM -x "$p" 2>/dev/null || true
-    done
-    sleep 0.2
-    hyprctl dispatch exit
 }
 
 if [ "${1:-}" = "logout" ]; then
     do_logout
-    exit 0
+    exit
 fi
 
+pkill -x rofi && exit 0
+
 choice="$(
-    printf 'Lock\nLogout\nSuspend\nReboot\nShutdown\n' \
-        | wofi --dmenu --prompt 'Power' --width 260 --height 250
+    printf '%s\n' '󰌾' '󰒲' '󰍃' '󰜉' '󰐥' |
+        rofi -dmenu -i -format i -theme powermenu \
+             -mesg 'Lock · Suspend · Logout · Reboot · Shutdown'
 )" || exit 0
 
-sleep 0.1
-
-case "${choice,,}" in
-    *lock*)     hyprlock ;;
-    *logout*)   do_logout ;;
-    *suspend*)  systemctl suspend ;;
-    *reboot*)   systemctl reboot ;;
-    *shutdown*) systemctl poweroff ;;
+case "$choice" in
+    0) pidof hyprlock >/dev/null || hyprlock ;;
+    1) systemctl suspend ;;
+    2) do_logout ;;
+    3) systemctl reboot ;;
+    4) systemctl poweroff ;;
 esac

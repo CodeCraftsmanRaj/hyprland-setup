@@ -12,12 +12,12 @@ set -euo pipefail
 
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_SRC="$REPO_DIR/config"
-CONFIG_DIRS=(hypr waybar wofi mako kitty)
-SCRIPTS=(memory-cleanup vm-teardown switch-session shot hypr-doctor keybinds gamemode window-switcher powermenu wallpaper calc osd clipboard emoji minimize)
+CONFIG_DIRS=(hypr waybar rofi mako kitty)
+SCRIPTS=(memory-cleanup vm-teardown switch-session shot hypr-doctor keybinds gamemode window-switcher powermenu wallpaper calc osd clipboard emoji minimize theme glass powermode launcher profile-card web)
 
 PACKAGES=(
     hyprland xdg-desktop-portal-hyprland hyprpaper hyprlock hypridle
-    waybar wofi mako cliphist kitty grim slurp wl-clipboard
+    waybar rofi mako cliphist kitty grim slurp wl-clipboard
     network-manager-applet playerctl brightnessctl ttf-jetbrains-mono-nerd
 )
 

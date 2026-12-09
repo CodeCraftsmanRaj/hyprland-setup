@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
-# emoji — quick Wofi emoji & symbol picker (copies selection to clipboard)
+# emoji — quick Rofi emoji & symbol picker (copies selection to clipboard)
 #
 set -euo pipefail
 
-pkill -x wofi && exit 0 || true
+pkill -x rofi && exit 0 || true
 
-choice="$(cat <<'EOF' | wofi --dmenu --prompt 'Emoji' --width 360 --height 360
+choice="$(cat <<'EOF' | rofi -dmenu -i -p 'Emoji' -theme list
 🔥 fire
 🚀 rocket
 ✨ sparkles

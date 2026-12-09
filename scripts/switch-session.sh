@@ -14,6 +14,7 @@ set -euo pipefail
 c_ok()   { printf '\033[1;32m%s\033[0m\n' "$*"; }
 c_info() { printf '\033[1;36m%s\033[0m\n' "$*"; }
 c_warn() { printf '\033[1;33m%s\033[0m\n' "$*"; }
+c_err()  { printf '\033[1;31m%s\033[0m\n' "$*" >&2; }
 
 SESSIONS_DIR=/usr/share/wayland-sessions
 XSESSIONS_DIR=/usr/share/xsessions

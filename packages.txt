@@ -12,9 +12,9 @@ hypridle                       # idle/DPMS daemon
 
 # --- Bars, launchers, notifications ---
 waybar                         # status bar
-wofi                           # app launcher / clipboard picker
+rofi                           # app launcher / menus (2.0+ has Wayland support)
 mako                           # notifications
-cliphist                       # clipboard history (SUPER+V)
+cliphist                       # clipboard history (SUPER+C)
 
 # --- Terminal + apps ---
 kitty                          # GPU-accelerated terminal
@@ -34,3 +34,10 @@ pavucontrol                    # volume mixer GUI (usually already installed)
 
 # --- Fonts ---
 ttf-jetbrains-mono-nerd        # icons/glyphs for waybar + terminal
+papirus-icon-theme             # launcher icons
+imagemagick                    # profile picture resizing
+power-profiles-daemon          # power modes (skipped if TLP is installed)
+python-gobject                 # needed by powerprofilesctl
+
+# Optional, from AUR or Flatpak:
+# zen-browser-bin

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #
-# calc — quick Wofi calculator (copies result to clipboard)
+# calc — quick Rofi calculator (copies result to clipboard)
 #
 set -euo pipefail
 
-pkill -x wofi && exit 0 || true
+pkill -x rofi && exit 0 || true
 
-expr="$(printf '' | wofi --dmenu --prompt 'Calc (e.g. 2**10, sqrt(144))' --width 420 --height 120)" || exit 0
+expr="$(rofi -dmenu -p 'Calc' -mesg 'e.g. 2**10, sqrt(144)' -theme list -theme-str 'listview { enabled: false; }' </dev/null)" || exit 0
 [ -n "$expr" ] || exit 0
 
 result="$(python3 -c "import math, sys

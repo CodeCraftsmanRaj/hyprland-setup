@@ -1,0 +1,15 @@
+@import "base.rasi"
+window   { width: 420px; }
+mainbox  { padding: 18px; spacing: 12px; children: [ "avatar", "message", "listview" ]; }
+avatar {
+    expand:        false;
+    width:         104px;
+    padding:       52px;
+    margin:        0px 138px;
+    border:        3px;
+    border-color:  @accent;
+    border-radius: 100%;
+}
+textbox  { horizontal-align: 0.5; }
+listview { lines: 7; spacing: 4px; fixed-height: false; }
+element  { padding: 8px 14px; }

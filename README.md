@@ -10,6 +10,9 @@ Built for hybrid AMD + NVIDIA laptops, with one-command install, session switchi
 
 | | |
 |---|---|
+| 🎨 **9 themes** | `SUPER + SHIFT + T` recolours bar, launcher, terminal, notifications, borders and lock screen, each with its own wallpaper |
+| 🪟 **Glass modes** | `SUPER + O` frosted ⇄ clear, `SUPER + SHIFT + O` solid |
+| ⚡ **Power modes** | Power Saver / Balanced / Performance from the bar or `SUPER + SHIFT + P` |
 | 🎮 **RGB gaming theme** | Neon magenta / cyan / purple gradient borders, glow effects, animated workspace switcher, blurred layers |
 | 🔀 **Coexists with KDE Plasma** | Installs as a *second session* — pick Hyprland or Plasma on the SDDM login screen (gear icon). Plasma is never touched. |
 | 🟢 **NVIDIA-ready** | Pre-tuned env vars + cursor fixes for RTX 40-series on Wayland (AMD iGPU friendly too) |
@@ -18,14 +21,14 @@ Built for hybrid AMD + NVIDIA laptops, with one-command install, session switchi
 | 🔁 **`switch-session`** | Set the default session (Hyprland / Plasma / last-used) or launch it from a TTY |
 | 🩺 **`hypr-doctor`** | One-command health check: packages, symlinks, config validity, NVIDIA modeset, portals |
 | 📸 **`shot`** | Screenshot to clipboard + `~/Pictures/Screenshots` (region / screen / window) |
-| 📦 **Lean** | ~15 packages, **all from the official repos — no AUR**, no heavy widget frameworks |
+| 📦 **Lean** | ~15 packages, **official repos only, except the optional Zen browser**, no heavy widget frameworks |
 
 ## 🖼️ Look
 
 Dark base, neon gradient accents, rounded corners, blur and glow — matching wallpaper included (`config/hypr/wallpaper.png`, generated with ImageMagick).
 
 - **Bar (waybar):** glowing gradient clock, color-coded CPU/RAM/network/volume/battery, blinking low-battery states
-- **Launcher (wofi):** neon-bordered fuzzy app search
+- **Launcher (rofi):** icon grid with a profile panel
 - **Notifications (mako):** magenta borders, red urgency glow
 - **Lock (hyprlock):** blurred wallpaper, giant clock, neon input field
 - **Terminal (kitty):** matching neon palette
@@ -40,7 +43,7 @@ cd hyprland-setup
 ./install.sh
 ```
 
-That's it — one command. It installs packages (sudo), **backs up** any existing `~/.config/{hypr,waybar,wofi,mako,kitty}`, symlinks the repo configs in, and registers the session.
+That's it — one command. It installs packages (sudo), **backs up** any existing `~/.config/{hypr,waybar,rofi,mako,kitty}`, symlinks the repo configs in, and registers the session.
 
 ### Then switch desktops
 
@@ -66,9 +69,14 @@ switch-session auto         # back to "remember last used"
 | Bind | Action |
 |---|---|
 | `SUPER + Enter` | Terminal (kitty) |
-| `SUPER + R` | App launcher (wofi) |
+| `SUPER + R` | App launcher (rofi): apps, run, files, windows |
+| `SUPER + C` | Clipboard history |
+| `SUPER + O` / `SUPER + SHIFT + O` | Glass frosted ⇄ clear / solid |
+| `SUPER + SHIFT + T` / `SUPER + SHIFT + W` | Theme picker / next wallpaper |
+| `SUPER + SHIFT + P` | Power mode |
+| `SUPER + I` | Profile & quick settings (`profile-card avatar FILE` sets your picture) |
 | `SUPER + E` | File manager (Dolphin) |
-| `SUPER + B` | Browser (Chrome) |
+| `SUPER + B` | Browser (Zen, else Chrome/Firefox; `web default` makes Zen default) |
 | `SUPER + Q` | Close window |
 | `SUPER + SHIFT + Q` | Exit Hyprland (→ back to SDDM) |
 | `SUPER + 1…9` | Switch workspace |
@@ -140,7 +148,7 @@ hyprland-setup/
 ├── config/
 │   ├── hypr/               # hyprland.lua + hyprpaper/hyprlock/hypridle + wallpaper
 │   ├── waybar/             # bar config + RGB theme
-│   ├── wofi/               # launcher
+│   ├── rofi/               # launcher + menus
 │   ├── mako/               # notifications
 │   └── kitty/              # terminal
 └── scripts/
@@ -166,6 +174,7 @@ hypr-doctor        # checks everything: packages, links, config, NVIDIA, session
 | Empty desktop, no keybinds | Config not loaded → `Hyprland --verify-config` shows the parse error |
 | "missing authentication agent / portal" | Log in again — our autostart starts polkit + portals; `hypr-doctor` verifies |
 | Session won't start | Pick **Hyprland** (not *uwsm*) at the SDDM gear icon; check `hypr-doctor` |
+| Stuck on a black screen after logout | `Ctrl+Alt+F3`, log in, `sudo systemctl restart sddm` |
 | Want Plasma back | Log out → gear icon → Plasma. Nothing of Plasma was ever removed |
 
 ---
@@ -173,7 +182,7 @@ hypr-doctor        # checks everything: packages, links, config, NVIDIA, session
 ## ❓ FAQ
 
 **Will this mess up my KDE Plasma setup?**
-No. It only adds packages and symlinks config folders that Plasma doesn't use (`hypr`, `waybar`, `wofi`, `mako`, `kitty`). Existing configs are backed up to `~/.config/backups/hyprland-setup-*/` first. To undo: `./uninstall.sh`.
+No. It only adds packages and symlinks config folders that Plasma doesn't use (`hypr`, `waybar`, `rofi`, `mako`, `kitty`). Existing configs are backed up to `~/.config/backups/hyprland-setup-*/` first. To undo: `./uninstall.sh`.
 
 **How do I switch desktops?**
 Log out → gear icon on the SDDM screen → pick Hyprland or Plasma. Or `switch-session hyprland|plasma`.
@@ -182,7 +191,7 @@ Log out → gear icon on the SDDM screen → pick Hyprland or Plasma. Or `switch
 Run `memory-cleanup --deep`. If the memory hogs are libvirt VMs, run `vm-teardown --all` to delete them and reclaim both RAM and disk.
 
 **NVIDIA-specific notes**
-`hyprland.lua` sets `AQ_DRM_NO_MODIFIERS`, `GBM_BACKEND=nvidia-drm`, `cursor.no_hardware_cursors = true`, and `opengl.nvidia_anti_flicker = true`. Kernel modeset must be `Y` (it is by default on EndeavourOS with the nvidia driver).
+`hyprland.lua` sets `AQ_DRM_NO_MODIFIERS`, `cursor.no_hardware_cursors = true`, and `opengl.nvidia_anti_flicker = true`. Kernel modeset must be `Y` (it is by default on EndeavourOS with the nvidia driver).
 
 ---
 

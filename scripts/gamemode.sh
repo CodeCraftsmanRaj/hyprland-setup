@@ -4,19 +4,17 @@
 #
 set -euo pipefail
 
-ANIM_STATE="$(hyprctl getoption animations:enabled -j | jq -r '.int')"
+enabled="$(hyprctl getoption animations:enabled -j | jq -r 'if has("bool") then .bool else .int == 1 end')"
 
-if [ "$ANIM_STATE" = "1" ]; then
-    hyprctl --batch "\
-        keyword animations:enabled 0;\
-        keyword decoration:shadow:enabled 0;\
-        keyword decoration:blur:enabled 0;\
-        keyword general:gaps_in 0;\
-        keyword general:gaps_out 0;\
-        keyword general:border_size 1;\
-        keyword decoration:rounding 0" >/dev/null
+if [ "$enabled" = "true" ]; then
+    hyprctl eval 'hl.config({
+        animations = { enabled = false },
+        general    = { gaps_in = 0, gaps_out = 0, border_size = 1 },
+        decoration = { rounding = 0, shadow = { enabled = false }, blur = { enabled = false },
+                       active_opacity = 1.0, inactive_opacity = 1.0 },
+    })' >/dev/null
     notify-send -u low "Game Mode ON" "Blur, animations & gaps disabled for max FPS"
 else
     hyprctl reload >/dev/null
-    notify-send -u low "Game Mode OFF" "Crystal blur glass theme restored"
+    notify-send -u low "Game Mode OFF" "Your theme and glass mode are restored"
 fi

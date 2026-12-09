@@ -13,6 +13,10 @@ minimized_count() {
     hyprctl clients -j | jq '[.[] | select(.workspace.name == "special:magic")] | length' 2>/dev/null || echo 0
 }
 
+hide_active() {
+    hyprctl dispatch 'hl.dsp.window.move({ workspace = "special:magic", follow = false })' >/dev/null
+}
+
 case "$mode" in
     status)
         n="$(minimized_count)"
@@ -23,14 +27,14 @@ case "$mode" in
         fi
         ;;
     hide)
-        hyprctl dispatch movetoworkspacesilent special:magic >/dev/null
+        hide_active
         ;;
     toggle)
         n="$(minimized_count)"
         if [ "$n" -gt 0 ]; then
-            hyprctl dispatch togglespecialworkspace magic >/dev/null
+            hyprctl dispatch 'hl.dsp.workspace.toggle_special("magic")' >/dev/null
         else
-            hyprctl dispatch movetoworkspacesilent special:magic >/dev/null
+            hide_active
         fi
         ;;
 esac

@@ -1,0 +1,7 @@
+@import "base.rasi"
+window   { width: 620px; }
+mainbox  { padding: 18px; spacing: 14px; children: [ "listview", "message" ]; }
+listview { columns: 5; lines: 1; spacing: 10px; fixed-height: false; }
+element  { padding: 28px 0px; }
+element-text { font: "JetBrainsMono Nerd Font 30"; horizontal-align: 0.5; }
+textbox  { horizontal-align: 0.5; text-color: @muted; }

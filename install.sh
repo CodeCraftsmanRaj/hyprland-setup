@@ -24,19 +24,21 @@ PACKAGES=(
     # hypr ecosystem
     hyprpaper hyprlock hypridle
     # bar / launcher / notifications
-    waybar wofi mako cliphist
+    waybar rofi mako cliphist
     # terminal
     kitty
     # screenshots + clipboard
     grim slurp wl-clipboard libnotify jq
     # desktop glue
     network-manager-applet playerctl brightnessctl pavucontrol
-    # fonts
-    ttf-jetbrains-mono-nerd
+    # fonts + icons
+    ttf-jetbrains-mono-nerd papirus-icon-theme
+    # profile picture resizing
+    imagemagick
 )
 
-CONFIG_DIRS=(hypr waybar wofi mako kitty)
-SCRIPTS=(memory-cleanup vm-teardown switch-session shot keybinds gamemode window-switcher powermenu wallpaper calc osd clipboard emoji minimize)
+CONFIG_DIRS=(hypr waybar rofi mako kitty)
+SCRIPTS=(memory-cleanup vm-teardown switch-session shot keybinds gamemode window-switcher powermenu wallpaper calc osd clipboard emoji minimize theme glass powermode launcher profile-card web)
 
 c_ok()   { printf '\033[1;32m%s\033[0m\n' "$*"; }
 c_info() { printf '\033[1;36m%s\033[0m\n' "$*"; }
@@ -58,6 +60,16 @@ main() {
     sudo -v || { c_err "sudo authentication failed"; exit 1; }
     sudo pacman -S --needed --noconfirm "${PACKAGES[@]}"
     c_ok    "    packages up to date"
+
+    # power modes (skipped if TLP already manages power; the two conflict)
+    if pacman -Qq tlp >/dev/null 2>&1; then
+        c_warn "    TLP is installed — skipping power-profiles-daemon (power mode button stays inactive)"
+    else
+        command -v powerprofilesctl >/dev/null 2>&1 || sudo pacman -S --needed --noconfirm power-profiles-daemon
+        sudo pacman -S --needed --noconfirm python-gobject
+        sudo systemctl enable --now power-profiles-daemon.service ||
+            c_warn "    could not enable power-profiles-daemon"
+    fi
 
     # keep sudo alive for the rest of the run
     ( while true; do sudo -n true; sleep 50; done ) 2>/dev/null &
@@ -96,6 +108,29 @@ main() {
     ln -sfn "$REPO_DIR/scripts/doctor.sh" "$HOME/.local/bin/hypr-doctor"
     c_ok "    linked ~/.local/bin/hypr-doctor"
 
+    # remove the old wofi link left by earlier versions
+    if [ -L "$HOME/.config/wofi" ] && [[ "$(readlink "$HOME/.config/wofi")" == "$CONFIG_SRC/"* ]]; then
+        rm "$HOME/.config/wofi"
+    fi
+
+    # colour files for the current theme
+    "$REPO_DIR/scripts/theme.sh" init
+    c_ok "    theme files generated"
+
+    # ── Zen browser (AUR or Flatpak) ────────────────────────────────────────
+    if command -v zen-browser >/dev/null 2>&1 || command -v zen >/dev/null 2>&1 ||
+       { command -v flatpak >/dev/null 2>&1 && flatpak info app.zen_browser.zen >/dev/null 2>&1; }; then
+        c_ok "==> Zen browser already installed"
+    elif command -v paru >/dev/null 2>&1; then
+        c_info "==> Installing Zen browser (AUR, via paru)…"
+        paru -S --needed zen-browser-bin || c_warn "    Zen not installed; SUPER+B falls back to Chrome/Firefox"
+    elif command -v yay >/dev/null 2>&1; then
+        c_info "==> Installing Zen browser (AUR, via yay)…"
+        yay -S --needed zen-browser-bin || c_warn "    Zen not installed; SUPER+B falls back to Chrome/Firefox"
+    else
+        c_warn "==> For Zen: install yay/paru then 'yay -S zen-browser-bin', or 'flatpak install flathub app.zen_browser.zen'"
+    fi
+
     # ── 5. validate the compositor config (Hyprland 0.57+ = Lua) ────────────
     c_info "==> Validating config…"
     if command -v Hyprland >/dev/null 2>&1; then
@@ -119,6 +154,22 @@ main() {
             | sudo tee /usr/share/wayland-sessions/hyprland.desktop >/dev/null
     fi
 
+    # inside a running Hyprland session: restart the bar etc. so changes show now
+    if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+        hyprctl reload >/dev/null || true
+        pkill -x wofi 2>/dev/null || true
+        for p in waybar mako hypridle; do pkill -x "$p" 2>/dev/null || true; done
+        sleep 0.5
+        for p in waybar mako hypridle; do
+            hyprctl dispatch "hl.dsp.exec_cmd(\"$p\")" >/dev/null || true
+        done
+        pgrep -x wl-paste >/dev/null || {
+            hyprctl dispatch 'hl.dsp.exec_cmd("wl-paste --type text --watch cliphist store")' >/dev/null || true
+            hyprctl dispatch 'hl.dsp.exec_cmd("wl-paste --type image --watch cliphist store")' >/dev/null || true
+        }
+        c_ok "==> Reloaded the running session (restart open terminals once)"
+    fi
+
     echo
     c_ok "==> DONE. KDE Plasma was not touched."
     echo
@@ -131,12 +182,15 @@ Next steps:
      the same gear icon. Or run:  switch-session list
 
 Keybinds (SUPER = Win key):
-  SUPER+Return      terminal (kitty)      SUPER+R        app launcher (wofi)
+  SUPER+Return      terminal (kitty)      SUPER+R        app launcher (rofi)
   SUPER+Q           close window          SUPER+SHIFT+Q  exit Hyprland
   SUPER+1..9        switch workspace      SUPER+SHIFT+1..9 move window to ws
   SUPER+F           fullscreen             SUPER+V        floating toggle
   SUPER+SHIFT+V     clipboard history      SUPER+L        lock screen
-  SUPER+E           file manager (Dolphin) SUPER+B       browser (Chrome)
+  SUPER+E           file manager (Dolphin) SUPER+B       browser (Zen)
+  SUPER+O           glass toggle          SUPER+SHIFT+T  themes
+  SUPER+C           clipboard             SUPER+SHIFT+P  power mode
+  SUPER+I           profile
   Print             screenshot (area)      Shift+Print   screenshot (screen)
   SUPER+SHIFT+M     memory-cleanup         SUPER+SHIFT+X vm-teardown
 
